@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "2rfoCRAhm7I=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\Page & Palette.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Khylle\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.12\\microsoft.aspnetcore.app.internal.assets.10.0.12.nupkg.sha512"
+  ],
+  "logs": []
+}
