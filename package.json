@@ -1,9 +1,13 @@
 {
   "scripts": {
-    "watch:css": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./Styles/app.css -o ./wwwroot/css/app.css --watch"
+    "watch:css": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./Styles/app.css -o ./wwwroot/css/app.css --watch",
+    "dev": "concurrently -n \"TAILWIND,BLAZOR\" -c \"cyan,amber\" \"npm run watch:css\" \"dotnet watch\""
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.0.0",
     "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

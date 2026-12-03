@@ -1,141 +1,141 @@
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\appsettings.Development.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\appsettings.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\package-lock.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\package.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.staticwebassets.runtime.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.staticwebassets.endpoints.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.exe
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.deps.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.runtimeconfig.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Page_&_Palette.pdb
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Humanizer.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.Build.Framework.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Mono.TextTemplating.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Newtonsoft.Json.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Npgsql.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\System.CodeDom.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\System.Composition.AttributedModel.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\System.Composition.Convention.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\System.Composition.Hosting.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\System.Composition.Runtime.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\System.Composition.TypedParts.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\EmbeddedAttribute.cs
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\ValidatableTypeAttribute.cs
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.csproj.AssemblyReference.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\rpswa.dswa.cache.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.AssemblyInfoInputs.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.AssemblyInfo.cs
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.csproj.CoreCompileInputs.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page_&_Palette.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.sourcelink.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\rjimswa.dswa.cache.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\scopedcss\bundle\Page_&_Palette.styles.css
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\scopedcss\projectbundle\Page_&_Palette.bundle.scp.css
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\nlz9yl2lji-{0}-mudhs89ot7-mudhs89ot7.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\1qrnvmg9at-{0}-abdmv1u4y3-abdmv1u4y3.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\1f7pfc15tv-{0}-9hsif5t8mt-9hsif5t8mt.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\t0v4hcz4xv-{0}-dwu72t6gfx-dwu72t6gfx.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\ylx0eekaty-{0}-zwd6tfkgxk-zwd6tfkgxk.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\1jogvzse8m-{0}-zwd6tfkgxk-zwd6tfkgxk.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\staticwebassets.build.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\staticwebassets.build.json.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\staticwebassets.development.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\staticwebassets.build.endpoints.json
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & P.5AFB2A6E.Up2Date
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page_&_Palette.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\refint\Page_&_Palette.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page_&_Palette.pdb
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.genruntimeconfig.cache
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\ref\Page_&_Palette.dll
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\9m4m9zldbo-{0}-tyxwmzmzhl-tyxwmzmzhl.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\iodlf85amp-{0}-y9j66oxbzl-y9j66oxbzl.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\g0qcbikx7e-{0}-m0u2x67azu-m0u2x67azu.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\paw9jdh1pi-{0}-fxa8f159j8-fxa8f159j8.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\nno6fol65d-{0}-poi0t3l6k1-poi0t3l6k1.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\vkioc82nya-{0}-ptmgvmv6bv-ptmgvmv6bv.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\appsettings.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\package-lock.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\package.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.staticwebassets.runtime.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.staticwebassets.endpoints.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.exe
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.deps.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.runtimeconfig.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Page_&_Palette.pdb
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Humanizer.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.Build.Framework.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Mono.TextTemplating.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Newtonsoft.Json.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Npgsql.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\System.CodeDom.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\System.Composition.AttributedModel.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\System.Composition.Convention.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\System.Composition.Hosting.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\System.Composition.Runtime.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\System.Composition.TypedParts.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\EmbeddedAttribute.cs
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.csproj.AssemblyReference.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.AssemblyInfoInputs.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.AssemblyInfo.cs
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.csproj.CoreCompileInputs.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page_&_Palette.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.sourcelink.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\scopedcss\bundle\Page_&_Palette.styles.css
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\scopedcss\projectbundle\Page_&_Palette.bundle.scp.css
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\9m4m9zldbo-{0}-tyxwmzmzhl-tyxwmzmzhl.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\iodlf85amp-{0}-y9j66oxbzl-y9j66oxbzl.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\g0qcbikx7e-{0}-m0u2x67azu-m0u2x67azu.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\paw9jdh1pi-{0}-fxa8f159j8-fxa8f159j8.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\nno6fol65d-{0}-poi0t3l6k1-poi0t3l6k1.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\vkioc82nya-{0}-ptmgvmv6bv-ptmgvmv6bv.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\1qrnvmg9at-{0}-abdmv1u4y3-abdmv1u4y3.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\1f7pfc15tv-{0}-9hsif5t8mt-9hsif5t8mt.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\t0v4hcz4xv-{0}-dwu72t6gfx-dwu72t6gfx.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\ylx0eekaty-{0}-zwd6tfkgxk-zwd6tfkgxk.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\1jogvzse8m-{0}-zwd6tfkgxk-zwd6tfkgxk.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & P.5AFB2A6E.Up2Date
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page_&_Palette.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\refint\Page_&_Palette.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page_&_Palette.pdb
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\Page & Palette.genruntimeconfig.cache
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\ref\Page_&_Palette.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\nlz9yl2lji-{0}-2ntf44b1zh-2ntf44b1zh.gz

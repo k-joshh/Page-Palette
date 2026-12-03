@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "6gDqclAfYEY=",
+  "dgSpecHash": "OmwOsiM92fM=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\Page & Palette.csproj",
+  "projectFilePath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\PageAndPalette\\PageAndPalette\\Page & Palette.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Khylle\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\Khylle\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.12\\microsoft.aspnetcore.app.internal.assets.10.0.12.nupkg.sha512",

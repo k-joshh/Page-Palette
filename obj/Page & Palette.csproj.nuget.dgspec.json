@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\Page & Palette.csproj": {}
+    "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\PageAndPalette\\PageAndPalette\\Page & Palette.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\Page & Palette.csproj": {
+    "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\PageAndPalette\\PageAndPalette\\Page & Palette.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\Page & Palette.csproj",
+        "projectUniqueName": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\PageAndPalette\\PageAndPalette\\Page & Palette.csproj",
         "projectName": "Page_&_Palette",
-        "projectPath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\Page & Palette.csproj",
+        "projectPath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\PageAndPalette\\PageAndPalette\\Page & Palette.csproj",
         "packagesPath": "C:\\Users\\Khylle\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\Page & Palette\\Page & Palette\\obj\\",
+        "outputPath": "C:\\Users\\Khylle\\Documents\\BSCS\\3rd Year\\SEM 1\\CSIT321\\PageAndPalette\\PageAndPalette\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
