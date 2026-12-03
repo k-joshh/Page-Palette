@@ -133,3 +133,9 @@ C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Pale
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page_&_Palette.pdb
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\Page & Palette.genruntimeconfig.cache
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\ref\Page_&_Palette.dll
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\9m4m9zldbo-{0}-tyxwmzmzhl-tyxwmzmzhl.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\iodlf85amp-{0}-y9j66oxbzl-y9j66oxbzl.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\g0qcbikx7e-{0}-m0u2x67azu-m0u2x67azu.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\paw9jdh1pi-{0}-fxa8f159j8-fxa8f159j8.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\nno6fol65d-{0}-poi0t3l6k1-poi0t3l6k1.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\Page & Palette\Page & Palette\obj\Debug\net10.0\compressed\vkioc82nya-{0}-ptmgvmv6bv-ptmgvmv6bv.gz
