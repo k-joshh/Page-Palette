@@ -1,6 +1,5 @@
 @page "/library"
 @inject IDbContextFactory<AppDbContext> DbFactory
-@inject IWebHostEnvironment Env
 @inject IJSRuntime JS
 
 <PageTitle>Library & Stories — Page & Palette</PageTitle>
@@ -596,23 +595,20 @@
         var file = e.File;
         if (file is null) return;
 
-        var stickersDir = Path.Combine(Env.ContentRootPath, "Uploads", "stickers");
-        Directory.CreateDirectory(stickersDir);
+        using var ms = new MemoryStream();
+        await file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024).CopyToAsync(ms);
 
-        var ext = Path.GetExtension(file.Name);
-        if (string.IsNullOrWhiteSpace(ext)) ext = ".png";
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        var fullPath = Path.Combine(stickersDir, fileName);
-
-        await using (var fs = new FileStream(fullPath, FileMode.Create))
-        {
-            await file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024).CopyToAsync(fs);
-        }
-
-        var webPath = $"/uploads/stickers/{fileName}";
-
-        // Save custom sticker into Supabase VisualAssets so it's reusable!
         await using var db = await DbFactory.CreateDbContextAsync();
+
+        var media = new MediaFile
+        {
+            FileName = file.Name,
+            ContentType = string.IsNullOrWhiteSpace(file.ContentType) ? "image/png" : file.ContentType,
+            Data = ms.ToArray()
+        };
+        db.MediaFiles.Add(media);
+
+        var webPath = $"/media/{media.Id}";
         var asset = new VisualAsset
         {
             Name = Path.GetFileNameWithoutExtension(file.Name),
@@ -621,6 +617,7 @@
             Description = "User uploaded sticker"
         };
         db.VisualAssets.Add(asset);
+
         await db.SaveChangesAsync();
 
         stamps.Add(asset);
@@ -629,22 +626,26 @@
 
     private async Task SaveProject()
     {
-        // Export composite canvas PNG if the user uploaded/painted/added stickers
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        string? oldCoverUrl = editingProject.CoverImageUrl;
+
         var exportedDataUrl = await JS.InvokeAsync<string?>("coverStudio.exportImageIfModified");
         if (!string.IsNullOrWhiteSpace(exportedDataUrl))
         {
-            var coversDir = Path.Combine(Env.ContentRootPath, "Uploads", "covers");
-            Directory.CreateDirectory(coversDir);
-
             var base64Data = exportedDataUrl[(exportedDataUrl.IndexOf(",") + 1)..];
             var bytes = Convert.FromBase64String(base64Data);
-            var fileName = $"{Guid.NewGuid()}.png";
-            await File.WriteAllBytesAsync(Path.Combine(coversDir, fileName), bytes);
 
-            editingProject.CoverImageUrl = $"/uploads/covers/{fileName}";
+            var media = new MediaFile
+            {
+                FileName = $"{Guid.NewGuid()}.png",
+                ContentType = "image/png",
+                Data = bytes
+            };
+            db.MediaFiles.Add(media);
+
+            editingProject.CoverImageUrl = $"/media/{media.Id}";
         }
-
-        await using var db = await DbFactory.CreateDbContextAsync();
 
         if (editingProject.Status == ProjectStatus.Completed && editingProject.CompletedAt is null)
             editingProject.CompletedAt = DateTime.UtcNow;
@@ -658,6 +659,16 @@
             var existing = await db.CreativeProjects.FindAsync(editingProject.Id);
             if (existing is not null)
             {
+                // Clean up old cover image from MediaFiles if it changed
+                if (existing.CoverImageUrl != editingProject.CoverImageUrl
+                    && existing.CoverImageUrl?.StartsWith("/media/") == true
+                    && Guid.TryParse(existing.CoverImageUrl.Replace("/media/", ""), out var oldMediaId))
+                {
+                    var oldMedia = await db.MediaFiles.FindAsync(oldMediaId);
+                    if (oldMedia is not null)
+                        db.MediaFiles.Remove(oldMedia);
+                }
+
                 existing.Title = editingProject.Title;
                 existing.AuthorOrPenName = editingProject.AuthorOrPenName;
                 existing.ProjectType = editingProject.ProjectType;
@@ -682,6 +693,14 @@
         var item = await db.CreativeProjects.FindAsync(id);
         if (item is not null)
         {
+            if (item.CoverImageUrl?.StartsWith("/media/") == true
+                && Guid.TryParse(item.CoverImageUrl.Replace("/media/", ""), out var mediaId))
+            {
+                var media = await db.MediaFiles.FindAsync(mediaId);
+                if (media is not null)
+                    db.MediaFiles.Remove(media);
+            }
+
             db.CreativeProjects.Remove(item);
             await db.SaveChangesAsync();
             await LoadDataAsync();

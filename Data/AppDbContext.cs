@@ -14,6 +14,8 @@ public class AppDbContext : DbContext
     public DbSet<Soundtrack> Soundtracks => Set<Soundtrack>();
     public DbSet<CreativeSession> CreativeSessions => Set<CreativeSession>();
     public DbSet<MoodTag> MoodTags => Set<MoodTag>();
+    public DbSet<MediaFile> MediaFiles => Set<MediaFile>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
