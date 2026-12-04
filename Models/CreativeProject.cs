@@ -20,6 +20,9 @@ public class CreativeProject
     // Total pages (for E-Books) or target word count (for Stories)
     public int TotalTarget { get; set; }
 
+    // Current page read or current words written
+    public int CurrentProgress { get; set; }
+
     [Range(1, 5)]
     public int? Rating { get; set; }
 

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Page___Palette.Components;
 using Page___Palette.Data;
 
@@ -6,7 +7,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+    .AddInteractiveServerComponents()
+    .AddHubOptions(options =>
+    {
+        options.MaximumReceiveMessageSize = 10 * 1024 * 1024;
+    });
 
 // Add Supabase PostgreSQL connection
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
@@ -18,6 +23,15 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 var app = builder.Build();
 
 await DbSeeder.SeedAsync(app.Services);
+
+var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "Uploads");
+Directory.CreateDirectory(uploadsPath);
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
