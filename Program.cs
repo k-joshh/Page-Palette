@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.FileProviders;
 using Page___Palette.Components;
 using Page___Palette.Data;
+using Page___Palette.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +19,8 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContextFactory<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+builder.Services.AddHttpClient<SoundtrackMetadataService>();
 
 var app = builder.Build();
 

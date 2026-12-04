@@ -1,0 +1,639 @@
+@page "/sessions"
+@using Page___Palette.Services
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject SoundtrackMetadataService MetadataService
+
+<PageTitle>Session Logger — Page & Palette</PageTitle>
+
+<div class="space-y-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Feature 2 • Vibe &amp; Soundtrack Log</p>
+            <h1 class="text-3xl font-semibold text-[#2c2420] mt-1">Session Logger</h1>
+        </div>
+
+        <button @onclick="OpenLogModal"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2c2420] text-[#faf7f2] text-sm font-medium hover:bg-[#433731] transition shadow-sm cursor-pointer">
+            <span>+</span>
+            <span>Log Reading / Writing Session</span>
+        </button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-[#f4efe6] border border-[#e5ddd0] rounded-2xl p-4">
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#6b5c52]">Filter by Project:</span>
+            <select @bind="filterProjectId"
+                    class="px-3.5 py-1.5 rounded-xl bg-white border border-[#ddd3c4] text-sm text-[#2c2420]">
+                <option value="0">All E-Books &amp; Stories</option>
+                @foreach (var proj in projects)
+                {
+                    <option value="@proj.Id">@proj.Title</option>
+                }
+            </select>
+        </div>
+        <span class="text-xs text-[#6b5c52]">
+            Showing <strong>@FilteredSessions.Count()</strong> logged session(s)
+        </span>
+    </div>
+
+    <!-- Sessions Timeline -->
+    @if (isLoading)
+    {
+        <div class="text-center py-16 text-[#8c7b70]">Loading your session history...</div>
+    }
+    else if (!projects.Any())
+    {
+        <div class="bg-[#f4efe6] border border-dashed border-[#d6cbb9] rounded-2xl p-12 text-center">
+            <h2 class="text-xl font-medium text-[#2c2420]">Add a book or story first</h2>
+            <p class="text-sm text-[#6b5c52] mt-1 mb-5">Head over to Library &amp; Stories to add an e-book or writing draft before logging a session.</p>
+            <a href="library" class="inline-block px-4 py-2 rounded-xl bg-[#2c2420] text-white text-sm font-medium hover:bg-[#433731]">
+                Go to Library
+            </a>
+        </div>
+    }
+    else if (!FilteredSessions.Any())
+    {
+        <div class="bg-[#f4efe6] border border-dashed border-[#d6cbb9] rounded-2xl p-12 text-center">
+            <img src="/images/stamps/cozy-mug.svg" class="w-16 h-16 mx-auto mb-3 opacity-80" alt="Coffee mug" />
+            <h2 class="text-xl font-medium text-[#2c2420]">No sessions logged yet</h2>
+            <p class="text-sm text-[#6b5c52] mt-1 mb-5">Record your first reading or writing session with its mood ratings and soundtrack.</p>
+            <button @onclick="OpenLogModal"
+                    class="px-4 py-2 rounded-xl bg-amber-900 text-white text-sm font-medium hover:bg-amber-800 transition cursor-pointer">
+                Log First Session
+            </button>
+        </div>
+    }
+    else
+    {
+        <div class="space-y-4">
+            @foreach (var session in FilteredSessions)
+            {
+                var isEBook = session.CreativeProject.ProjectType == ProjectType.EBook;
+                var ratePerHour = session.DurationMinutes > 0
+                    ? Math.Round(session.AmountCompleted / (session.DurationMinutes / 60.0), 1)
+                    : 0;
+
+                <div class="bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-5 md:p-6 shadow-xs space-y-4">
+                    <!-- Top Row -->
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                                      style="background-color: @(session.CreativeProject.AccentColor)22; color: @session.CreativeProject.AccentColor;">
+                                    @(isEBook ? "E-Book" : "Story Draft")
+                                </span>
+                                <span class="text-xs text-[#8c7b70]">
+                                    @session.SessionDate.ToLocalTime().ToString("MMM dd, yyyy")
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#2c2420] mt-1">
+                                @session.CreativeProject.Title
+                            </h3>
+                        </div>
+
+                        <!-- Output Stats -->
+                        <div class="flex items-center gap-3 bg-[#f4efe6] px-3.5 py-2 rounded-xl border border-[#e5ddd0] text-xs">
+                            <div>
+                                <span class="text-[#8c7b70] block">Duration</span>
+                                <span class="font-semibold text-[#2c2420]">@session.DurationMinutes min</span>
+                            </div>
+                            <div class="w-px h-6 bg-[#ddd3c4]"></div>
+                            <div>
+                                <span class="text-[#8c7b70] block">@(isEBook ? "Pages" : "Words")</span>
+                                <span class="font-semibold text-[#2c2420]">+@session.AmountCompleted</span>
+                            </div>
+                            <div class="w-px h-6 bg-[#ddd3c4]"></div>
+                            <div>
+                                <span class="text-[#8c7b70] block">Pace</span>
+                                <span class="font-semibold text-amber-900">@ratePerHour / hr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mood Ratings (1-5) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#faf7f2] p-3.5 rounded-xl border border-[#efe9df]">
+                        <div>
+                            <div class="flex justify-between text-xs text-[#6b5c52] mb-1">
+                                <span>Pacing</span>
+                                <span class="font-semibold">@session.PacingRating / 5</span>
+                            </div>
+                            <div class="flex gap-1">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <div class="h-2 flex-1 rounded-full @(i <= session.PacingRating ? "bg-amber-700" : "bg-[#e5ddd0]")"></div>
+                                }
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs text-[#6b5c52] mb-1">
+                                <span>Cozy → Dark</span>
+                                <span class="font-semibold">@session.CozyDarkRating / 5</span>
+                            </div>
+                            <div class="flex gap-1">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <div class="h-2 flex-1 rounded-full @(i <= session.CozyDarkRating ? "bg-indigo-800" : "bg-[#e5ddd0]")"></div>
+                                }
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs text-[#6b5c52] mb-1">
+                                <span>Emotional Weight</span>
+                                <span class="font-semibold">@session.EmotionalWeightRating / 5</span>
+                            </div>
+                            <div class="flex gap-1">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <div class="h-2 flex-1 rounded-full @(i <= session.EmotionalWeightRating ? "bg-rose-700" : "bg-[#e5ddd0]")"></div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soundtrack & Mood Tags Row -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            @if (session.Soundtrack is not null)
+                            {
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#f4efe6] border border-[#e5ddd0] text-xs">
+                                    <span>@GetPlatformIcon(session.Soundtrack.Platform)</span>
+                                    <div>
+                                        <span class="font-semibold text-[#2c2420]">@session.Soundtrack.Title</span>
+                                        @if (!string.IsNullOrWhiteSpace(session.Soundtrack.ArtistOrCreator))
+                                        {
+                                            <span class="text-[#6b5c52]"> • @session.Soundtrack.ArtistOrCreator</span>
+                                        }
+                                        <span class="ml-1.5 px-1.5 py-0.5 rounded bg-white text-[10px] font-medium text-amber-900 border border-[#e5ddd0]">
+                                            @session.Soundtrack.Genre
+                                        </span>
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(session.Soundtrack.ExternalUrl))
+                                    {
+                                        <a href="@session.Soundtrack.ExternalUrl" target="_blank" rel="noopener noreferrer"
+                                           class="ml-1 text-amber-900 underline hover:text-amber-700">
+                                            Open ↗
+                                        </a>
+                                    }
+                                </div>
+                            }
+
+                            @foreach (var tag in session.MoodTags)
+                            {
+                                <span class="text-xs px-2.5 py-1 rounded-full font-medium text-[#2c2420]"
+                                      style="background-color: @tag.ColorHex;">
+                                    #@tag.Name
+                                </span>
+                            }
+                        </div>
+
+                        <button @onclick="() => DeleteSession(session.Id)"
+                                class="text-xs font-medium text-rose-700 hover:text-rose-900 self-end sm:self-center cursor-pointer">
+                            Delete
+                        </button>
+                    </div>
+
+                    <!-- Journal Notes -->
+                    @if (!string.IsNullOrWhiteSpace(session.Notes))
+                    {
+                        <p class="text-sm text-[#574940] italic border-l-2 border-amber-700/40 pl-3">
+                            "@session.Notes"
+                        </p>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- Log Session Modal -->
+@if (showModal)
+{
+    <div class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#faf7f2] border border-[#e5ddd0] rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-semibold text-[#2c2420]">Log Vibe &amp; Soundtrack Session</h2>
+                    <p class="text-xs text-[#6b5c52] mt-0.5">Record your pace, mood sliders, tags, and what you listened to.</p>
+                </div>
+                <button @onclick="CloseModal" class="text-[#8c7b70] hover:text-[#2c2420] text-xl cursor-pointer">✕</button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(formError))
+            {
+                <div class="bg-rose-50 border border-rose-200 text-rose-800 text-xs px-4 py-2.5 rounded-xl">
+                    @formError
+                </div>
+            }
+
+            <div class="space-y-5">
+                <!-- Project & Date -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">E-Book or Story *</label>
+                        <select @bind="newSession.CreativeProjectId"
+                                class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm">
+                            @foreach (var proj in projects)
+                            {
+                                <option value="@proj.Id">
+                                    @(proj.ProjectType == ProjectType.EBook ? "📖" : "✍️") @proj.Title
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">Session Date</label>
+                        <input type="date" @bind="sessionDateInput"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm" />
+                    </div>
+                </div>
+
+                <!-- Duration & Pages/Words -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">Duration (Minutes) *</label>
+                        <input type="number" min="1" max="1440" @bind="newSession.DurationMinutes"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">
+                            @(SelectedProject?.ProjectType == ProjectType.Story ? "Words Written" : "Pages Read")
+                        </label>
+                        <input type="number" min="0" @bind="newSession.AmountCompleted"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm" />
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs text-[#6b5c52] cursor-pointer">
+                    <input type="checkbox" @bind="alsoUpdateProjectProgress" class="rounded accent-[#2c2420]" />
+                    <span>Automatically add this amount to the project's progress bar</span>
+                </label>
+
+                <!-- 1-5 Mood Sliders -->
+                <div class="bg-[#f4efe6] p-4 rounded-2xl border border-[#e5ddd0] space-y-4">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#6b5c52] block">Mood Ratings (1–5)</span>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-[#6b5c52]">Pacing: <strong>1 (Slow Burn)</strong> → <strong>5 (Fast-Paced)</strong></span>
+                            <span class="font-bold text-amber-900">@newSession.PacingRating / 5</span>
+                        </div>
+                        <input type="range" min="1" max="5" @bind="newSession.PacingRating" class="w-full accent-amber-800" />
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-[#6b5c52]">Atmosphere: <strong>1 (Cozy)</strong> → <strong>5 (Dark)</strong></span>
+                            <span class="font-bold text-indigo-900">@newSession.CozyDarkRating / 5</span>
+                        </div>
+                        <input type="range" min="1" max="5" @bind="newSession.CozyDarkRating" class="w-full accent-indigo-800" />
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-[#6b5c52]">Emotional Weight: <strong>1 (Light)</strong> → <strong>5 (Heavy / Intense)</strong></span>
+                            <span class="font-bold text-rose-900">@newSession.EmotionalWeightRating / 5</span>
+                        </div>
+                        <input type="range" min="1" max="5" @bind="newSession.EmotionalWeightRating" class="w-full accent-rose-800" />
+                    </div>
+                </div>
+
+                <!-- Soundtrack Attachment -->
+                <div class="bg-white p-4 rounded-2xl border border-[#e5ddd0] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#6b5c52]">Soundtrack / Playlist</span>
+                        <button type="button" @onclick="() => creatingNewSoundtrack = !creatingNewSoundtrack"
+                                class="text-xs font-semibold text-amber-900 hover:text-amber-700 cursor-pointer">
+                            @(creatingNewSoundtrack ? "Choose Existing Soundtrack" : "+ Add New Soundtrack")
+                        </button>
+                    </div>
+
+                    @if (!creatingNewSoundtrack)
+                    {
+                        <select @bind="selectedSoundtrackId"
+                                class="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ddd3c4] text-sm">
+                            <option value="">No music / Silent session</option>
+                            @foreach (var st in soundtracks)
+                            {
+                                <option value="@st.Id">[@st.Platform] @st.Title — @st.Genre</option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        <div class="space-y-3 pt-1">
+                            <!-- Paste URL to Auto-Fill -->
+                            <div class="flex gap-2">
+                                <input type="url"
+                                       @bind="newSoundtrack.ExternalUrl"
+                                       @bind:after="AutoFillFromLink"
+                                       placeholder="Paste Spotify / YouTube / Apple Music link to auto-fill..."
+                                       class="flex-1 px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ddd3c4] text-sm" />
+                                <button type="button" @onclick="AutoFillFromLink" disabled="@isFetchingLink"
+                                        class="px-3.5 py-2 rounded-xl bg-amber-900 text-white text-xs font-medium hover:bg-amber-800 disabled:opacity-50 cursor-pointer shrink-0">
+                                    @(isFetchingLink ? "Fetching..." : "✨ Auto-Fill")
+                                </button>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(linkStatusMessage))
+                            {
+                                <p class="text-[11px] text-[#6b5c52]">@linkStatusMessage</p>
+                            }
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" @bind="newSoundtrack.Title" placeholder="Playlist / Album Title *"
+                                       class="px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ddd3c4] text-sm" />
+                                <input type="text" @bind="newSoundtrack.ArtistOrCreator" placeholder="Artist or Creator"
+                                       class="px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ddd3c4] text-sm" />
+                                <select @bind="newSoundtrack.Platform"
+                                        class="px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ddd3c4] text-sm">
+                                    <option value="@MusicPlatform.Spotify">Spotify</option>
+                                    <option value="@MusicPlatform.YouTube">YouTube</option>
+                                    <option value="@MusicPlatform.AppleMusic">Apple Music</option>
+                                    <option value="@MusicPlatform.Other">Other</option>
+                                </select>
+                                <input type="text" @bind="newSoundtrack.Genre" placeholder="Genre (e.g., Lo-Fi, Classical) *"
+                                       class="px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ddd3c4] text-sm" />
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Mood Tags -->
+                <div class="space-y-2.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#6b5c52] block">Mood Tags</span>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach (var tag in allMoodTags)
+                        {
+                            var isSelected = selectedTagIds.Contains(tag.Id);
+                            <button type="button" @onclick="() => ToggleTag(tag.Id)"
+                                    class="px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer @(isSelected ? "border-[#2c2420] ring-1 ring-[#2c2420] font-semibold" : "border-transparent opacity-70 hover:opacity-100")"
+                                    style="background-color: @tag.ColorHex;">
+                                #@tag.Name @(isSelected ? "✓" : "")
+                            </button>
+                        }
+                    </div>
+
+                    <!-- Quick Add Custom Mood Tag -->
+                    <div class="flex gap-2 pt-1">
+                        <input type="text" @bind="customTagName" placeholder="Add custom tag (e.g., autumn-vibes)"
+                               class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#ddd3c4] text-xs" />
+                        <button type="button" @onclick="AddCustomTag"
+                                class="px-3 py-1.5 rounded-xl bg-[#ebe3d5] text-[#2c2420] text-xs font-medium hover:bg-[#dfd4c1] cursor-pointer">
+                            + Add Tag
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">Session Notes (Optional)</label>
+                    <textarea rows="3" @bind="newSession.Notes"
+                              placeholder="Favorite quotes, plot reactions, or how the music matched the scene..."
+                              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-[#e5ddd0]">
+                    <button type="button" @onclick="CloseModal" class="px-4 py-2 rounded-xl text-sm text-[#6b5c52] hover:bg-[#ebe3d5] cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="button" @onclick="SaveSession" class="px-5 py-2.5 rounded-xl bg-[#2c2420] text-white text-sm font-medium hover:bg-[#433731] cursor-pointer">
+                        Save Session
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<CreativeProject> projects = new();
+    private List<CreativeSession> sessions = new();
+    private List<Soundtrack> soundtracks = new();
+    private List<MoodTag> allMoodTags = new();
+
+    private bool isLoading = true;
+    private int filterProjectId = 0;
+
+    // Modal state
+    private bool showModal = false;
+    private string? formError;
+    private CreativeSession newSession = new();
+    private DateTime sessionDateInput = DateTime.Today;
+    private bool alsoUpdateProjectProgress = true;
+
+    private int? selectedSoundtrackId;
+    private bool creatingNewSoundtrack = false;
+    private Soundtrack newSoundtrack = new();
+    private bool isFetchingLink = false;
+    private string? linkStatusMessage;
+
+    private HashSet<int> selectedTagIds = new();
+    private string customTagName = string.Empty;
+
+    private IEnumerable<CreativeSession> FilteredSessions => filterProjectId == 0
+        ? sessions
+        : sessions.Where(s => s.CreativeProjectId == filterProjectId);
+
+    private CreativeProject? SelectedProject => projects.FirstOrDefault(p => p.Id == newSession.CreativeProjectId);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        isLoading = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        projects = await db.CreativeProjects.OrderBy(p => p.Title).ToListAsync();
+        soundtracks = await db.Soundtracks.OrderBy(s => s.Title).ToListAsync();
+        allMoodTags = await db.MoodTags.OrderBy(t => t.Name).ToListAsync();
+
+        sessions = await db.CreativeSessions
+            .Include(s => s.CreativeProject)
+            .Include(s => s.Soundtrack)
+            .Include(s => s.MoodTags)
+            .OrderByDescending(s => s.SessionDate)
+            .ToListAsync();
+
+        isLoading = false;
+    }
+
+    private void OpenLogModal()
+    {
+        if (!projects.Any()) return;
+
+        formError = null;
+        linkStatusMessage = null;
+        newSession = new CreativeSession
+        {
+            CreativeProjectId = projects.First().Id,
+            DurationMinutes = 30,
+            AmountCompleted = 20,
+            PacingRating = 3,
+            CozyDarkRating = 3,
+            EmotionalWeightRating = 3
+        };
+        sessionDateInput = DateTime.Today;
+        alsoUpdateProjectProgress = true;
+        selectedSoundtrackId = soundtracks.FirstOrDefault()?.Id;
+        creatingNewSoundtrack = !soundtracks.Any();
+        newSoundtrack = new Soundtrack { Platform = MusicPlatform.Spotify };
+        selectedTagIds.Clear();
+        showModal = true;
+    }
+
+    private void CloseModal() => showModal = false;
+
+    private async Task AutoFillFromLink()
+    {
+        if (string.IsNullOrWhiteSpace(newSoundtrack.ExternalUrl)) return;
+
+        isFetchingLink = true;
+        linkStatusMessage = null;
+
+        var result = await MetadataService.FetchFromUrlAsync(newSoundtrack.ExternalUrl);
+        newSoundtrack.Platform = result.Platform;
+
+        if (result.Success)
+        {
+            if (!string.IsNullOrWhiteSpace(result.Title))
+                newSoundtrack.Title = result.Title;
+
+            if (!string.IsNullOrWhiteSpace(result.ArtistOrCreator))
+                newSoundtrack.ArtistOrCreator = result.ArtistOrCreator;
+
+            if (string.IsNullOrWhiteSpace(newSoundtrack.Genre) && !string.IsNullOrWhiteSpace(result.SuggestedGenre))
+                newSoundtrack.Genre = result.SuggestedGenre;
+
+            linkStatusMessage = string.IsNullOrWhiteSpace(newSoundtrack.Genre)
+                ? "✓ Details filled! Just enter a Genre so Insights can group it."
+                : "✓ Auto-filled title & genre from your link!";
+        }
+        else
+        {
+            linkStatusMessage = result.ErrorMessage;
+        }
+
+        isFetchingLink = false;
+    }
+
+    private void ToggleTag(int tagId)
+    {
+        if (!selectedTagIds.Add(tagId))
+            selectedTagIds.Remove(tagId);
+    }
+
+    private async Task AddCustomTag()
+    {
+        var cleaned = customTagName.Trim().TrimStart('#').ToLowerInvariant().Replace(" ", "-");
+        if (string.IsNullOrWhiteSpace(cleaned)) return;
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var existing = await db.MoodTags.FirstOrDefaultAsync(t => t.Name == cleaned);
+        if (existing is null)
+        {
+            var tagColors = new[] { "#fde68a", "#bfdbfe", "#fbcfe8", "#bbf7d0", "#ddd6fe", "#fed7aa" };
+            existing = new MoodTag
+            {
+                Name = cleaned,
+                ColorHex = tagColors[allMoodTags.Count % tagColors.Length]
+            };
+            db.MoodTags.Add(existing);
+            await db.SaveChangesAsync();
+            allMoodTags.Add(existing);
+        }
+
+        selectedTagIds.Add(existing.Id);
+        customTagName = string.Empty;
+    }
+
+    private async Task SaveSession()
+    {
+        formError = null;
+
+        if (newSession.DurationMinutes <= 0)
+        {
+            formError = "Duration must be at least 1 minute.";
+            return;
+        }
+
+        if (creatingNewSoundtrack && (string.IsNullOrWhiteSpace(newSoundtrack.Title) || string.IsNullOrWhiteSpace(newSoundtrack.Genre)))
+        {
+            formError = "Please enter both a Soundtrack Title and Genre (or switch to existing/silent).";
+            return;
+        }
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        if (creatingNewSoundtrack)
+        {
+            db.Soundtracks.Add(newSoundtrack);
+            await db.SaveChangesAsync();
+            newSession.SoundtrackId = newSoundtrack.Id;
+        }
+        else
+        {
+            newSession.SoundtrackId = selectedSoundtrackId;
+        }
+
+        var localDateTime = sessionDateInput.Date.Add(DateTime.Now.TimeOfDay);
+        newSession.SessionDate = DateTime.SpecifyKind(localDateTime, DateTimeKind.Local).ToUniversalTime();
+
+        if (selectedTagIds.Any())
+        {
+            newSession.MoodTags = await db.MoodTags
+                .Where(t => selectedTagIds.Contains(t.Id))
+                .ToListAsync();
+        }
+
+        db.CreativeSessions.Add(newSession);
+
+        if (alsoUpdateProjectProgress && newSession.AmountCompleted > 0)
+        {
+            var proj = await db.CreativeProjects.FindAsync(newSession.CreativeProjectId);
+            if (proj is not null)
+            {
+                proj.CurrentProgress += newSession.AmountCompleted;
+                if (proj.TotalTarget > 0 && proj.CurrentProgress >= proj.TotalTarget)
+                {
+                    proj.Status = ProjectStatus.Completed;
+                    proj.CompletedAt ??= DateTime.UtcNow;
+                }
+                else if (proj.Status == ProjectStatus.Planned)
+                {
+                    proj.Status = ProjectStatus.InProgress;
+                }
+            }
+        }
+
+        await db.SaveChangesAsync();
+        showModal = false;
+        await LoadDataAsync();
+    }
+
+    private async Task DeleteSession(int id)
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var item = await db.CreativeSessions.FindAsync(id);
+        if (item is not null)
+        {
+            db.CreativeSessions.Remove(item);
+            await db.SaveChangesAsync();
+            await LoadDataAsync();
+        }
+    }
+
+    private static string GetPlatformIcon(MusicPlatform platform) => platform switch
+    {
+        MusicPlatform.Spotify => "🟢",
+        MusicPlatform.YouTube => "🔴",
+        MusicPlatform.AppleMusic => "🟣",
+        _ => "🎵"
+    };
+}
