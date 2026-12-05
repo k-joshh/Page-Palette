@@ -1,16 +1,18 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="min-h-screen flex flex-col md:flex-row bg-[#faf7f2] text-[#2c2420]">
+<div class="min-h-screen flex flex-col md:flex-row bg-[#f5f7f4] text-[#24322c]">
     <NavMenu />
 
-    <main class="flex-1 min-w-0 p-6 md:p-10 max-w-6xl mx-auto w-full">
-        @Body
+    <main class="flex-1 min-w-0 p-6 md:p-10">
+        <div class="max-w-6xl mx-auto w-full">
+            @Body
+        </div>
     </main>
 </div>
 
 <ReconnectModal />
 
-<div id="blazor-error-ui" data-nosnippet class="hidden fixed bottom-4 right-4 bg-rose-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm">
+<div id="blazor-error-ui" data-nosnippet class="hidden fixed bottom-4 right-4 bg-[#8c4a58] text-white px-4 py-3 rounded-xl shadow-lg text-sm">
     An unhandled error has occurred.
     <a href="." class="underline ml-2">Reload</a>
     <span class="dismiss cursor-pointer ml-3 font-bold">✕</span>

@@ -3,19 +3,19 @@
 @layer base {
   body {
     font-family: 'DM Sans', sans-serif;
-    background-color: #faf7f2;
-    color: #2c2420;
+    background-color: #f5f7f4;
+    color: #24322c;
   }
 
   h1, h2, h3, .font-serif-display {
     font-family: 'Fraunces', serif;
   }
 
-  .font-receipt {
-    font-family: 'Space Mono', monospace;
-  }
-
   h1:focus {
     outline: none;
+  }
+
+  .font-receipt {
+    font-family: 'Space Mono', monospace;
   }
 }

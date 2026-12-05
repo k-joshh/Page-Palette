@@ -6,24 +6,24 @@
 
 <div class="space-y-8">
     <!-- Header (hidden when printing) -->
-    <div class="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Feature 4 • Shareable Summary Card</p>
-            <h1 class="text-3xl font-semibold text-[#2c2420] mt-1">Reading &amp; Writing Receipts</h1>
-        </div>
+    <div class="print:hidden">
+        <h1 class="text-3xl font-semibold text-[#24322c]">Reading &amp; Writing Receipts</h1>
+        <p class="text-sm text-[#5c6e66] mt-1">
+            Generate a printable, shareable summary receipt stamped with your rating, top soundtracks, and custom cover art.
+        </p>
     </div>
 
     @if (isLoading)
     {
-        <div class="text-center py-16 text-[#8c7b70]">Preparing receipt press...</div>
+        <div class="text-center py-16 text-[#86968e]">Preparing receipt press...</div>
     }
     else if (!projects.Any())
     {
-        <div class="bg-[#f4efe6] border border-dashed border-[#d6cbb9] rounded-2xl p-12 text-center">
-            <img src="/images/stamps/open-book.svg" class="w-16 h-16 mx-auto mb-3 opacity-80" alt="No books yet" />
-            <h2 class="text-xl font-medium text-[#2c2420]">No projects to print yet</h2>
-            <p class="text-sm text-[#6b5c52] mt-1 mb-5">Add an e-book or story in your Library first, then come back to generate its receipt.</p>
-            <a href="library" class="inline-block px-4 py-2 rounded-xl bg-[#2c2420] text-white text-sm font-medium hover:bg-[#433731]">
+        <div class="bg-[#edf1ec] border border-dashed border-[#c7d3c4] rounded-2xl p-12 text-center">
+            <img src="/images/stamps/open-book.svg" class="w-16 h-16 mx-auto mb-3 opacity-85" alt="No books yet" />
+            <h2 class="text-xl font-medium text-[#24322c]">No projects to print yet</h2>
+            <p class="text-sm text-[#5c6e66] mt-1 mb-5">Add an e-book or story in your Library first, then come back to generate its receipt.</p>
+            <a href="library" class="inline-block px-4 py-2 rounded-xl bg-[#24322c] text-white text-sm font-medium hover:bg-[#34473f]">
                 Go to Library
             </a>
         </div>
@@ -31,63 +31,62 @@
     else
     {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- LEFT: Receipt Customizer Controls (hidden when printing) -->
-            <div class="print:hidden lg:col-span-5 bg-[#f4efe6] border border-[#e5ddd0] rounded-2xl p-6 space-y-5">
-                <h2 class="text-lg font-semibold text-[#2c2420]">Customize Receipt</h2>
+            <!-- LEFT: Receipt Customizer Controls -->
+            <div class="print:hidden lg:col-span-5 bg-[#edf1ec] border border-[#dce3da] rounded-2xl p-6 space-y-5">
+                <h2 class="text-lg font-semibold text-[#24322c]">Customize Receipt</h2>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1.5">Select E-Book or Story</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1.5">Select E-Book or Story</label>
                     <select @bind="selectedProjectId"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#ddd3c4] text-sm text-[#2c2420]">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#c7d3c4] text-sm text-[#24322c]">
                         @foreach (var proj in projects)
                         {
                             <option value="@proj.Id">
-                                @(proj.ProjectType == ProjectType.EBook ? "📖" : "✍️") @proj.Title
+                                [@(proj.ProjectType == ProjectType.EBook ? "E-Book" : "Story")] @proj.Title
                             </option>
                         }
                     </select>
                 </div>
 
-                <!-- Paper Style Picker -->
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-2">Paper Style</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-2">Paper Style</label>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" @onclick='() => paperTheme = "thermal"'
-                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "thermal" ? "bg-[#2c2420] text-white border-[#2c2420]" : "bg-white text-[#6b5c52] border-[#ddd3c4]")">
+                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "thermal" ? "bg-[#24322c] text-white border-[#24322c]" : "bg-white text-[#5c6e66] border-[#c7d3c4]")">
                             Thermal White
                         </button>
-                        <button type="button" @onclick='() => paperTheme = "cream"'
-                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "cream" ? "bg-[#2c2420] text-white border-[#2c2420]" : "bg-[#fdf6e7] text-[#6b5c52] border-[#ddd3c4]")">
-                            Vintage Cream
+                        <button type="button" @onclick='() => paperTheme = "sage"'
+                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "sage" ? "bg-[#24322c] text-white border-[#24322c]" : "bg-[#f0f5ef] text-[#5c6e66] border-[#c7d3c4]")">
+                            Misty Sage
                         </button>
                         <button type="button" @onclick='() => paperTheme = "midnight"'
-                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "midnight" ? "bg-[#2c2420] text-white border-[#2c2420]" : "bg-[#1c1917] text-[#e7e5e4] border-[#44403c]")">
-                            Midnight Ink
+                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "midnight" ? "bg-[#24322c] text-white border-[#24322c]" : "bg-[#1e2623] text-[#e2eae6] border-[#384640]")">
+                            Midnight Pine
                         </button>
                     </div>
                 </div>
 
-                <!-- Display Toggles -->
                 <div class="space-y-2 pt-1">
-                    <label class="flex items-center gap-2.5 text-sm text-[#2c2420] cursor-pointer">
-                        <input type="checkbox" @bind="showArtwork" class="rounded accent-[#2c2420]" />
+                    <label class="flex items-center gap-2.5 text-sm text-[#24322c] cursor-pointer">
+                        <input type="checkbox" @bind="showArtwork" class="rounded accent-[#24322c]" />
                         <span>Include custom cover artwork</span>
                     </label>
-                    <label class="flex items-center gap-2.5 text-sm text-[#2c2420] cursor-pointer">
-                        <input type="checkbox" @bind="showVibeBars" class="rounded accent-[#2c2420]" />
+                    <label class="flex items-center gap-2.5 text-sm text-[#24322c] cursor-pointer">
+                        <input type="checkbox" @bind="showVibeBars" class="rounded accent-[#24322c]" />
                         <span>Include 1–5 mood vibe bars</span>
                     </label>
                 </div>
 
-                <!-- Export Buttons -->
-                <div class="pt-4 border-t border-[#e5ddd0] flex flex-col sm:flex-row gap-3">
+                <div class="pt-4 border-t border-[#dce3da] flex flex-col sm:flex-row gap-3">
                     <button type="button" @onclick="DownloadPng" disabled="@isDownloading"
-                            class="flex-1 py-3 px-4 rounded-xl bg-[#2c2420] text-white text-sm font-medium hover:bg-[#433731] disabled:opacity-50 transition cursor-pointer">
-                        @(isDownloading ? "Rendering PNG..." : "⬇️ Download PNG")
+                            class="inline-flex items-center justify-center gap-2 flex-1 py-3 px-4 rounded-xl bg-[#24322c] text-white text-sm font-medium hover:bg-[#34473f] disabled:opacity-50 transition cursor-pointer">
+                        <AppIcon Name="download" Class="w-4 h-4" />
+                        <span>@(isDownloading ? "Rendering PNG..." : "Download PNG")</span>
                     </button>
                     <button type="button" @onclick="PrintReceipt"
-                            class="py-3 px-4 rounded-xl bg-white border border-[#ddd3c4] text-[#2c2420] text-sm font-medium hover:bg-[#faf7f2] transition cursor-pointer">
-                        🖨️ Print
+                            class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white border border-[#c7d3c4] text-[#24322c] text-sm font-medium hover:bg-[#f5f7f4] transition cursor-pointer">
+                        <AppIcon Name="printer" Class="w-4 h-4" />
+                        <span>Print</span>
                     </button>
                 </div>
             </div>
@@ -111,7 +110,6 @@
                     .Select(g => new
                     {
                         Title = g.First().Soundtrack!.Title,
-                        Platform = g.First().Soundtrack!.Platform.ToString().ToUpperInvariant(),
                         Minutes = g.Sum(x => x.DurationMinutes)
                     })
                     .OrderByDescending(x => x.Minutes)
@@ -128,20 +126,19 @@
 
                 var receiptBg = paperTheme switch
                 {
-                    "cream" => "background-color: #fdf8ec; color: #29201b; border-color: #dfd3be;",
-                    "midnight" => "background-color: #1c1917; color: #f5f5f4; border-color: #44403c;",
+                    "sage" => "background-color: #f2f6f1; color: #24322c; border-color: #cfd9cd;",
+                    "midnight" => "background-color: #1e2623; color: #eef2ef; border-color: #384640;",
                     _ => "background-color: #ffffff; color: #18181b; border-color: #e4e4e7;"
                 };
 
-                var mutedColor = paperTheme == "midnight" ? "#a8a29e" : "#71717a";
-                var dividerColor = paperTheme == "midnight" ? "#44403c" : "#d4d4d8";
+                var mutedColor = paperTheme == "midnight" ? "#9cb0a6" : "#64746c";
+                var dividerColor = paperTheme == "midnight" ? "#384640" : "#cbd5ce";
 
                 <div class="lg:col-span-7 flex justify-center">
                     <div id="printable-receipt"
                          style="@receiptBg"
                          class="font-receipt w-full max-w-[390px] p-7 border shadow-lg rounded-sm space-y-5">
 
-                        <!-- Receipt Brand Header -->
                         <div class="text-center space-y-1 pb-4" style="border-bottom: 1.5px dashed @dividerColor;">
                             <div class="text-xl font-bold tracking-widest">PAGE &amp; PALETTE</div>
                             <div class="text-[11px] tracking-widest uppercase" style="color: @mutedColor;">
@@ -152,7 +149,6 @@
                             </div>
                         </div>
 
-                        <!-- Custom Artwork (if enabled and present) -->
                         @if (showArtwork && !string.IsNullOrWhiteSpace(p.CoverImageUrl))
                         {
                             <div class="flex justify-center py-1">
@@ -163,7 +159,6 @@
                             </div>
                         }
 
-                        <!-- Title, Author & Rating -->
                         <div class="space-y-1.5 pb-4" style="border-bottom: 1.5px dashed @dividerColor;">
                             <div class="text-xs uppercase" style="color: @mutedColor;">ITEM</div>
                             <div class="text-base font-bold uppercase leading-snug">@p.Title</div>
@@ -186,7 +181,6 @@
                             </div>
                         </div>
 
-                        <!-- Itemized Stats -->
                         <div class="space-y-1.5 text-xs pb-4" style="border-bottom: 1.5px dashed @dividerColor;">
                             <div class="flex justify-between">
                                 <span>PROGRESS</span>
@@ -206,7 +200,6 @@
                             </div>
                         </div>
 
-                        <!-- Vibe Bars -->
                         @if (showVibeBars && sessions.Any())
                         {
                             <div class="space-y-1.5 text-xs pb-4" style="border-bottom: 1.5px dashed @dividerColor;">
@@ -226,7 +219,6 @@
                             </div>
                         }
 
-                        <!-- Top Soundtracks / Songs -->
                         <div class="space-y-2 text-xs pb-4" style="border-bottom: 1.5px dashed @dividerColor;">
                             <div class="text-[11px] uppercase" style="color: @mutedColor;">TOP SOUNDTRACKS / SONGS</div>
 
@@ -253,13 +245,11 @@
                             }
                         </div>
 
-                        <!-- Receipt Footer & Barcode -->
                         <div class="text-center space-y-3 pt-1">
                             <div class="text-xs font-bold tracking-widest">
                                 @(p.ProjectType == ProjectType.EBook ? "THANK YOU FOR READING!" : "KEEP CREATING STORIES!")
                             </div>
 
-                            <!-- Faux Barcode SVG -->
                             <svg viewBox="0 0 220 42" class="w-48 h-10 mx-auto" fill="currentColor">
                                 <rect x="4" y="0" width="3" height="36" />
                                 <rect x="10" y="0" width="1.5" height="36" />

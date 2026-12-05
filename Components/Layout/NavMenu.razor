@@ -1,15 +1,15 @@
-﻿<aside class="print:hidden w-full md:w-64 shrink-0 bg-[#f4efe6] border-b md:border-b-0 md:border-r border-[#e5ddd0] flex flex-col justify-between p-5">
+﻿<aside class="print:hidden w-full md:w-64 shrink-0 md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-[#edf1ec] border-b md:border-b-0 md:border-r border-[#dce3da] flex flex-col justify-between p-5">
     <div>
         <!-- Brand Header -->
         <a href="/" class="flex items-center gap-3 mb-8 group">
-            <div class="w-10 h-10 rounded-xl bg-amber-900/10 border border-amber-900/20 flex items-center justify-center p-1.5 group-hover:scale-105 transition">
+            <div class="w-10 h-10 rounded-xl bg-[#4a7c6f]/12 border border-[#4a7c6f]/25 flex items-center justify-center p-1.5 group-hover:scale-105 transition">
                 <img src="/images/stamps/open-book.svg" alt="Page & Palette" class="w-full h-full object-contain" />
             </div>
             <div>
-                <span class="font-serif-display text-lg font-semibold tracking-tight text-[#2c2420] block leading-none">
+                <span class="font-serif-display text-lg font-semibold tracking-tight text-[#24322c] block leading-none">
                     Page &amp; Palette
                 </span>
-                <span class="text-[11px] uppercase tracking-widest text-[#8c7b70]">
+                <span class="text-[11px] uppercase tracking-widest text-[#6b7d75]">
                     Creative Studio
                 </span>
             </div>
@@ -18,45 +18,45 @@
         <!-- Navigation Links -->
         <nav class="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0">
             <NavLink href="" Match="NavLinkMatch.All"
-                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#6b5c52] hover:bg-[#ebe3d5] hover:text-[#2c2420] transition whitespace-nowrap"
-                     ActiveClass="!bg-[#2c2420] !text-[#faf7f2] shadow-sm">
-                <span>🏡</span>
+                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#55675f] hover:bg-[#e1e8e0] hover:text-[#24322c] transition whitespace-nowrap"
+                     ActiveClass="!bg-[#24322c] !text-[#f5f7f4] shadow-sm">
+                <AppIcon Name="home" Class="w-4 h-4 shrink-0" />
                 <span>Dashboard</span>
             </NavLink>
 
             <NavLink href="library"
-                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#6b5c52] hover:bg-[#ebe3d5] hover:text-[#2c2420] transition whitespace-nowrap"
-                     ActiveClass="!bg-[#2c2420] !text-[#faf7f2] shadow-sm">
-                <span>📚</span>
+                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#55675f] hover:bg-[#e1e8e0] hover:text-[#24322c] transition whitespace-nowrap"
+                     ActiveClass="!bg-[#24322c] !text-[#f5f7f4] shadow-sm">
+                <AppIcon Name="book" Class="w-4 h-4 shrink-0" />
                 <span>Library &amp; Stories</span>
             </NavLink>
 
             <NavLink href="sessions"
-                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#6b5c52] hover:bg-[#ebe3d5] hover:text-[#2c2420] transition whitespace-nowrap"
-                     ActiveClass="!bg-[#2c2420] !text-[#faf7f2] shadow-sm">
-                <span>🎧</span>
+                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#55675f] hover:bg-[#e1e8e0] hover:text-[#24322c] transition whitespace-nowrap"
+                     ActiveClass="!bg-[#24322c] !text-[#f5f7f4] shadow-sm">
+                <AppIcon Name="headphones" Class="w-4 h-4 shrink-0" />
                 <span>Session Logger</span>
             </NavLink>
 
             <NavLink href="insights"
-                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#6b5c52] hover:bg-[#ebe3d5] hover:text-[#2c2420] transition whitespace-nowrap"
-                     ActiveClass="!bg-[#2c2420] !text-[#faf7f2] shadow-sm">
-                <span>📊</span>
+                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#55675f] hover:bg-[#e1e8e0] hover:text-[#24322c] transition whitespace-nowrap"
+                     ActiveClass="!bg-[#24322c] !text-[#f5f7f4] shadow-sm">
+                <AppIcon Name="chart" Class="w-4 h-4 shrink-0" />
                 <span>Vibe Insights</span>
             </NavLink>
 
             <NavLink href="receipts"
-                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#6b5c52] hover:bg-[#ebe3d5] hover:text-[#2c2420] transition whitespace-nowrap"
-                     ActiveClass="!bg-[#2c2420] !text-[#faf7f2] shadow-sm">
-                <span>🧾</span>
+                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#55675f] hover:bg-[#e1e8e0] hover:text-[#24322c] transition whitespace-nowrap"
+                     ActiveClass="!bg-[#24322c] !text-[#f5f7f4] shadow-sm">
+                <AppIcon Name="receipt" Class="w-4 h-4 shrink-0" />
                 <span>Reading Receipts</span>
             </NavLink>
         </nav>
     </div>
 
     <!-- Cozy Footer Note (Desktop) -->
-    <div class="hidden md:block pt-6 border-t border-[#e5ddd0]">
-        <p class="text-xs text-[#8c7b70] leading-relaxed">
+    <div class="hidden md:block pt-6 border-t border-[#dce3da]">
+        <p class="text-xs text-[#6b7d75] leading-relaxed">
             Log your e-books, drafts, moods, and soundtracks in one quiet corner.
         </p>
     </div>

@@ -22,12 +22,12 @@ window.insightsCharts = (() => {
                     label: unitLabel,
                     data: values,
                     backgroundColor: [
-                        'rgba(180, 83, 9, 0.80)',
-                        'rgba(190, 18, 60, 0.78)',
-                        'rgba(55, 48, 163, 0.78)',
-                        'rgba(21, 128, 61, 0.78)',
-                        'rgba(109, 40, 217, 0.78)',
-                        'rgba(68, 64, 60, 0.78)'
+                        'rgba(74, 124, 111, 0.82)',
+                        'rgba(91, 115, 153, 0.82)',
+                        'rgba(132, 107, 138, 0.82)',
+                        'rgba(107, 142, 120, 0.82)',
+                        'rgba(181, 101, 118, 0.78)',
+                        'rgba(82, 96, 109, 0.82)'
                     ],
                     borderRadius: 8,
                     borderSkipped: false
@@ -39,7 +39,7 @@ window.insightsCharts = (() => {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: '#2c2420',
+                        backgroundColor: '#24322c',
                         padding: 10,
                         cornerRadius: 8
                     }
@@ -47,12 +47,12 @@ window.insightsCharts = (() => {
                 scales: {
                     y: {
                         beginAtZero: true,
-                        grid: { color: '#efe9df' },
-                        ticks: { color: '#6b5c52' }
+                        grid: { color: '#e6ece4' },
+                        ticks: { color: '#5c6e66' }
                     },
                     x: {
                         grid: { display: false },
-                        ticks: { color: '#2c2420', font: { weight: '600' } }
+                        ticks: { color: '#24322c', font: { weight: '600' } }
                     }
                 }
             }
@@ -73,22 +73,22 @@ window.insightsCharts = (() => {
                     {
                         label: 'Minutes Spent',
                         data: minutesData,
-                        borderColor: '#b45309',
-                        backgroundColor: 'rgba(180, 83, 9, 0.12)',
+                        borderColor: '#4a7c6f',
+                        backgroundColor: 'rgba(74, 124, 111, 0.14)',
                         fill: true,
                         tension: 0.35,
                         pointRadius: 4,
-                        pointBackgroundColor: '#b45309'
+                        pointBackgroundColor: '#4a7c6f'
                     },
                     {
                         label: amountLabel,
                         data: amountData,
-                        borderColor: '#3730a3',
-                        backgroundColor: 'rgba(55, 48, 163, 0.08)',
+                        borderColor: '#5b7399',
+                        backgroundColor: 'rgba(91, 115, 153, 0.10)',
                         fill: false,
                         tension: 0.35,
                         pointRadius: 4,
-                        pointBackgroundColor: '#3730a3'
+                        pointBackgroundColor: '#5b7399'
                     }
                 ]
             },
@@ -98,10 +98,10 @@ window.insightsCharts = (() => {
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: {
-                        labels: { color: '#2c2420', boxWidth: 12 }
+                        labels: { color: '#24322c', boxWidth: 12 }
                     },
                     tooltip: {
-                        backgroundColor: '#2c2420',
+                        backgroundColor: '#24322c',
                         padding: 10,
                         cornerRadius: 8
                     }
@@ -109,12 +109,12 @@ window.insightsCharts = (() => {
                 scales: {
                     y: {
                         beginAtZero: true,
-                        grid: { color: '#efe9df' },
-                        ticks: { color: '#6b5c52' }
+                        grid: { color: '#e6ece4' },
+                        ticks: { color: '#5c6e66' }
                     },
                     x: {
                         grid: { display: false },
-                        ticks: { color: '#6b5c52' }
+                        ticks: { color: '#5c6e66' }
                     }
                 }
             }

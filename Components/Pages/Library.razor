@@ -8,24 +8,26 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Feature 1 • Creative Collection</p>
-            <h1 class="text-3xl font-semibold text-[#2c2420] mt-1">Library &amp; Stories</h1>
+            <h1 class="text-3xl font-semibold text-[#24322c]">Library &amp; Stories</h1>
+            <p class="text-sm text-[#5c6e66] mt-1">
+                Collect the e-books you read and stories you write, decorate their covers, and update your reading progress.
+            </p>
         </div>
 
         <button @onclick="OpenCreateModal"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2c2420] text-[#faf7f2] text-sm font-medium hover:bg-[#433731] transition shadow-sm cursor-pointer">
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#24322c] text-[#f5f7f4] text-sm font-medium hover:bg-[#34473f] transition shadow-sm cursor-pointer shrink-0">
             <span>+</span>
             <span>Add E-Book or Story</span>
         </button>
     </div>
 
     <!-- Filter Tabs -->
-    <div class="flex items-center gap-2 border-b border-[#e5ddd0] pb-3">
+    <div class="flex items-center gap-2 border-b border-[#dce3da] pb-3">
         @foreach (var tab in new[] { ("All", "All Projects"), ("EBook", "E-Books"), ("Story", "Stories I Write") })
         {
             var isActive = activeFilter == tab.Item1;
             <button @onclick="() => activeFilter = tab.Item1"
-                    class="px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer @(isActive ? "bg-[#2c2420] text-[#faf7f2]" : "text-[#6b5c52] hover:bg-[#ebe3d5]")">
+                    class="px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer @(isActive ? "bg-[#24322c] text-[#f5f7f4]" : "text-[#5c6e66] hover:bg-[#e1e8e0]")">
                 @tab.Item2
             </button>
         }
@@ -34,16 +36,16 @@
     <!-- Projects Grid -->
     @if (isLoading)
     {
-        <div class="text-center py-16 text-[#8c7b70]">Loading your shelf...</div>
+        <div class="text-center py-16 text-[#86968e]">Loading your shelf...</div>
     }
     else if (!FilteredProjects.Any())
     {
-        <div class="bg-[#f4efe6] border border-dashed border-[#d6cbb9] rounded-2xl p-12 text-center">
-            <img src="/images/stamps/open-book.svg" class="w-16 h-16 mx-auto mb-3 opacity-80" alt="Empty shelf" />
-            <h2 class="text-xl font-medium text-[#2c2420]">Your shelf is waiting</h2>
-            <p class="text-sm text-[#6b5c52] mt-1 mb-5">Upload an e-book cover (or start with a blank canvas), paint your own border, and decorate it with stickers.</p>
+        <div class="bg-[#edf1ec] border border-dashed border-[#c7d3c4] rounded-2xl p-12 text-center">
+            <img src="/images/stamps/open-book.svg" class="w-16 h-16 mx-auto mb-3 opacity-85" alt="Empty shelf" />
+            <h2 class="text-xl font-medium text-[#24322c]">Your shelf is waiting</h2>
+            <p class="text-sm text-[#5c6e66] mt-1 mb-5">Upload an e-book cover (or start with a blank canvas), paint your own border, and decorate it with stickers.</p>
             <button @onclick="OpenCreateModal"
-                    class="px-4 py-2 rounded-xl bg-amber-900 text-white text-sm font-medium hover:bg-amber-800 transition cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-[#4a7c6f] text-white text-sm font-medium hover:bg-[#3d685d] transition cursor-pointer">
                 Add First Project
             </button>
         </div>
@@ -57,22 +59,21 @@
                     ? Math.Min(100, (int)Math.Round((double)project.CurrentProgress / project.TotalTarget * 100))
                     : 0;
 
-                <div class="bg-[#fffdf9] rounded-2xl border border-[#e5ddd0] shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
-                    <!-- Top: Decorated Cover Image (with white border & stickers) or Blank Canvas -->
-                    <div class="bg-[#f4efe6] p-4 flex items-center justify-center border-b border-[#efe9df]">
+                <div class="bg-white rounded-2xl border border-[#dce3da] shadow-xs hover:shadow-md transition overflow-hidden flex flex-col">
+                    <!-- Top: Decorated Cover Image or Blank Canvas -->
+                    <div class="bg-[#edf1ec] p-4 flex items-center justify-center border-b border-[#e6ece4]">
                         @if (!string.IsNullOrWhiteSpace(project.CoverImageUrl))
                         {
                             <img src="@project.CoverImageUrl"
                                  alt="@project.Title cover"
-                                 class="w-full max-w-[230px] aspect-[320/440] object-cover rounded-lg shadow-sm border border-[#e5ddd0] bg-white" />
+                                 class="w-full max-w-[230px] aspect-[320/440] object-cover rounded-lg shadow-sm border border-[#dce3da] bg-white" />
                         }
                         else
                         {
-                            <!-- Blank White-Bordered Canvas Fallback -->
-                            <div class="w-full max-w-[230px] aspect-[320/440] bg-white p-3.5 rounded-lg shadow-sm border border-[#e5ddd0] flex flex-col">
-                                <div class="flex-1 bg-[#faf7f2] border border-dashed border-[#d6cbb9] rounded flex flex-col items-center justify-center p-4 text-center">
-                                    <span class="font-serif-display text-base text-[#6b5c52] line-clamp-3">@project.Title</span>
-                                    <span class="text-[11px] text-[#a89a8e] mt-1">Blank Canvas</span>
+                            <div class="w-full max-w-[230px] aspect-[320/440] bg-white p-3.5 rounded-lg shadow-sm border border-[#dce3da] flex flex-col">
+                                <div class="flex-1 bg-[#f5f7f4] border border-dashed border-[#c7d3c4] rounded flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="font-serif-display text-base text-[#5c6e66] line-clamp-3">@project.Title</span>
+                                    <span class="text-[11px] text-[#86968e] mt-1">Blank Canvas</span>
                                 </div>
                             </div>
                         }
@@ -81,63 +82,58 @@
                     <!-- Below Cover: E-Book / Story Details -->
                     <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div class="space-y-3">
-                            <!-- Type & Status Pills (No stamp in upper right!) -->
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full"
                                       style="background-color: @(project.AccentColor)22; color: @project.AccentColor;">
                                     @(project.ProjectType == ProjectType.EBook ? "E-Book" : "Story Draft")
                                 </span>
-                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f4efe6] text-[#6b5c52]">
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#edf1ec] text-[#5c6e66]">
                                     @FormatStatus(project.Status)
                                 </span>
                             </div>
 
-                            <!-- Title & Author -->
                             <div>
-                                <h3 class="text-xl font-semibold text-[#2c2420] leading-snug line-clamp-2">
+                                <h3 class="text-xl font-semibold text-[#24322c] leading-snug line-clamp-2">
                                     @project.Title
                                 </h3>
                                 @if (!string.IsNullOrWhiteSpace(project.AuthorOrPenName))
                                 {
-                                    <p class="text-sm text-[#6b5c52] mt-0.5">by @project.AuthorOrPenName</p>
+                                    <p class="text-sm text-[#5c6e66] mt-0.5">by @project.AuthorOrPenName</p>
                                 }
                             </div>
 
-                            <!-- Rating -->
                             @if (project.Rating is > 0)
                             {
-                                <div class="text-amber-600 text-sm tracking-wider">
+                                <div class="text-[#5b7399] text-sm tracking-wider">
                                     @(new string('★', project.Rating.Value))@(new string('☆', 5 - project.Rating.Value))
                                 </div>
                             }
                         </div>
 
                         <!-- Progress Bar + Quick Update + Actions -->
-                        <div class="pt-4 border-t border-[#efe9df] space-y-3">
+                        <div class="pt-4 border-t border-[#e6ece4] space-y-3">
                             <div>
-                                <div class="flex justify-between text-xs text-[#6b5c52] mb-1">
-                                    <span>@project.CurrentProgress / @project.TotalTarget @(project.ProjectType == ProjectType.EBook ? "pages" : "words")</span>
-                                    <span class="font-semibold">@progressPercent%</span>
+                                <div class="flex justify-between text-xs text-[#5c6e66] mb-1">
+                                    <span>@progressPercent% • @project.CurrentProgress / @project.TotalTarget @(project.ProjectType == ProjectType.EBook ? "pages" : "words")</span>
                                 </div>
-                                <div class="w-full h-2 rounded-full bg-[#ede6da] overflow-hidden">
+                                <div class="w-full h-2 rounded-full bg-[#e6ece4] overflow-hidden">
                                     <div class="h-full rounded-full transition-all"
                                          style="width: @progressPercent%; background-color: @project.AccentColor;"></div>
                                 </div>
                             </div>
 
-                            <!-- Inline Quick Progress Updater -->
                             @if (updatingProgressId == project.Id)
                             {
-                                <div class="flex items-center gap-2 bg-[#f4efe6] p-2 rounded-xl border border-[#e5ddd0]">
+                                <div class="flex items-center gap-2 bg-[#edf1ec] p-2 rounded-xl border border-[#dce3da]">
                                     <input type="number" min="0" @bind="quickProgressValue"
-                                           class="w-full px-2.5 py-1 rounded-lg bg-white border border-[#ddd3c4] text-xs"
+                                           class="w-full px-2.5 py-1 rounded-lg bg-white border border-[#c7d3c4] text-xs"
                                            placeholder="Current @(project.ProjectType == ProjectType.EBook ? "page" : "words")" />
                                     <button @onclick="() => SaveQuickProgress(project.Id)"
-                                            class="px-2.5 py-1 rounded-lg bg-[#2c2420] text-white text-xs font-medium cursor-pointer shrink-0">
+                                            class="px-2.5 py-1 rounded-lg bg-[#24322c] text-white text-xs font-medium cursor-pointer shrink-0">
                                         Save
                                     </button>
                                     <button @onclick="() => updatingProgressId = null"
-                                            class="px-1.5 text-xs text-[#6b5c52] cursor-pointer">
+                                            class="px-1.5 text-xs text-[#5c6e66] cursor-pointer">
                                         ✕
                                     </button>
                                 </div>
@@ -145,17 +141,17 @@
 
                             <div class="flex items-center justify-between text-xs font-medium">
                                 <button @onclick="() => StartQuickProgress(project)"
-                                        class="text-amber-900 hover:text-amber-700 font-semibold cursor-pointer">
+                                        class="text-[#4a7c6f] hover:text-[#24322c] font-semibold cursor-pointer">
                                     + Update Progress
                                 </button>
 
                                 <div class="flex items-center gap-3">
                                     <button @onclick="() => OpenEditModal(project)"
-                                            class="text-[#6b5c52] hover:text-[#2c2420] cursor-pointer">
+                                            class="text-[#5c6e66] hover:text-[#24322c] cursor-pointer">
                                         Edit
                                     </button>
                                     <button @onclick="() => DeleteProject(project.Id)"
-                                            class="text-rose-700 hover:text-rose-900 cursor-pointer">
+                                            class="text-[#b56576] hover:text-[#8c4353] cursor-pointer">
                                         Delete
                                     </button>
                                 </div>
@@ -171,16 +167,16 @@
 <!-- Add / Edit Modal with Cover & Border Studio -->
 @if (showModal)
 {
-    <div class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-[#faf7f2] border border-[#e5ddd0] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 md:p-8 shadow-xl space-y-6">
+    <div class="fixed inset-0 z-50 bg-[#1a2420]/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#f5f7f4] border border-[#dce3da] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 md:p-8 shadow-xl space-y-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="text-2xl font-semibold text-[#2c2420]">
+                    <h2 class="text-2xl font-semibold text-[#24322c]">
                         @(editingProject.Id == 0 ? "New E-Book or Story" : "Edit Project & Cover Studio")
                     </h2>
-                    <p class="text-xs text-[#6b5c52] mt-0.5">Upload a cover or use the blank canvas, paint the white border, and place stickers.</p>
+                    <p class="text-xs text-[#5c6e66] mt-0.5">Upload a cover or use the blank canvas, paint the white border, and place stickers.</p>
                 </div>
-                <button @onclick="CloseModal" class="text-[#8c7b70] hover:text-[#2c2420] text-xl cursor-pointer">✕</button>
+                <button @onclick="CloseModal" class="text-[#86968e] hover:text-[#24322c] text-xl cursor-pointer">✕</button>
             </div>
 
             <EditForm Model="editingProject" OnValidSubmit="SaveProject">
@@ -188,16 +184,17 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <!-- LEFT: Cover & Border Painting Studio -->
-                    <div class="lg:col-span-6 space-y-4 bg-[#f4efe6] p-4 rounded-2xl border border-[#e5ddd0]">
+                    <div class="lg:col-span-6 space-y-4 bg-[#edf1ec] p-4 rounded-2xl border border-[#dce3da]">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-[#6b5c52]">Cover &amp; Border Studio</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#5c6e66]">Cover &amp; Border Studio</span>
                             <div class="flex items-center gap-2">
-                                <label class="px-3 py-1.5 rounded-lg bg-white border border-[#ddd3c4] text-xs font-medium text-[#2c2420] hover:bg-[#faf7f2] cursor-pointer">
-                                    📷 Upload Cover
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#c7d3c4] text-xs font-medium text-[#24322c] hover:bg-[#f5f7f4] cursor-pointer">
+                                    <AppIcon Name="camera" Class="w-3.5 h-3.5 text-[#4a7c6f]" />
+                                    <span>Upload Cover</span>
                                     <InputFile OnChange="HandleCoverUpload" accept="image/*" class="hidden" />
                                 </label>
                                 <button type="button" @onclick="ClearCoverToBlank"
-                                        class="px-2.5 py-1.5 rounded-lg bg-white border border-[#ddd3c4] text-xs text-[#6b5c52] hover:text-rose-700 cursor-pointer">
+                                        class="px-2.5 py-1.5 rounded-lg bg-white border border-[#c7d3c4] text-xs text-[#5c6e66] hover:text-[#b56576] cursor-pointer">
                                     Blank Canvas
                                 </button>
                             </div>
@@ -207,34 +204,36 @@
                         <div class="flex justify-center">
                             <canvas id="cover-studio-canvas" width="320" height="440"
                                     style="touch-action: none;"
-                                    class="w-full max-w-[290px] aspect-[320/440] rounded-xl shadow-md border border-[#d6cbb9] cursor-crosshair bg-white"></canvas>
+                                    class="w-full max-w-[290px] aspect-[320/440] rounded-xl shadow-md border border-[#c7d3c4] cursor-crosshair bg-white"></canvas>
                         </div>
 
                         <!-- Paint / Eraser / Move Toolbar -->
-                        <div class="space-y-3 bg-white p-3 rounded-xl border border-[#e5ddd0]">
+                        <div class="space-y-3 bg-white p-3 rounded-xl border border-[#dce3da]">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex gap-1.5">
                                     <button type="button" @onclick='() => SetTool("brush")'
-                                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer @(activeTool == "brush" ? "bg-[#2c2420] text-white" : "bg-[#f4efe6] text-[#6b5c52]")">
-                                        🖌️ Paint
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer @(activeTool == "brush" ? "bg-[#24322c] text-white" : "bg-[#edf1ec] text-[#5c6e66]")">
+                                        <AppIcon Name="brush" Class="w-3.5 h-3.5" />
+                                        <span>Paint</span>
                                     </button>
                                     <button type="button" @onclick='() => SetTool("eraser")'
-                                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer @(activeTool == "eraser" ? "bg-[#2c2420] text-white" : "bg-[#f4efe6] text-[#6b5c52]")">
-                                        🧹 Eraser
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer @(activeTool == "eraser" ? "bg-[#24322c] text-white" : "bg-[#edf1ec] text-[#5c6e66]")">
+                                        <AppIcon Name="eraser" Class="w-3.5 h-3.5" />
+                                        <span>Eraser</span>
                                     </button>
                                     <button type="button" @onclick='() => SetTool("move")'
-                                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer @(activeTool == "move" ? "bg-[#2c2420] text-white" : "bg-[#f4efe6] text-[#6b5c52]")">
-                                        ✋ Move Stickers
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer @(activeTool == "move" ? "bg-[#24322c] text-white" : "bg-[#edf1ec] text-[#5c6e66]")">
+                                        <AppIcon Name="move" Class="w-3.5 h-3.5" />
+                                        <span>Stickers</span>
                                     </button>
                                 </div>
 
                                 <div class="flex gap-1.5">
-                                    <button type="button" @onclick="UndoPaint" class="px-2 py-1 rounded text-xs text-[#6b5c52] hover:bg-[#f4efe6] cursor-pointer">Undo</button>
-                                    <button type="button" @onclick="ClearPaint" class="px-2 py-1 rounded text-xs text-rose-700 hover:bg-rose-50 cursor-pointer">Clear Paint</button>
+                                    <button type="button" @onclick="UndoPaint" class="px-2 py-1 rounded text-xs text-[#5c6e66] hover:bg-[#edf1ec] cursor-pointer">Undo</button>
+                                    <button type="button" @onclick="ClearPaint" class="px-2 py-1 rounded text-xs text-[#b56576] hover:bg-[#b56576]/10 cursor-pointer">Clear Paint</button>
                                 </div>
                             </div>
 
-                            <!-- Paint Colors & Brush Size -->
                             @if (activeTool != "move")
                             {
                                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -242,40 +241,39 @@
                                         @foreach (var c in brushColors)
                                         {
                                             <button type="button" @onclick="() => SetBrushColor(c)"
-                                                    class="w-5 h-5 rounded-full border cursor-pointer @(brushColor == c ? "ring-2 ring-offset-1 ring-[#2c2420]" : "border-[#d6cbb9]")"
+                                                    class="w-5 h-5 rounded-full border cursor-pointer @(brushColor == c ? "ring-2 ring-offset-1 ring-[#24322c]" : "border-[#c7d3c4]")"
                                                     style="background-color: @c;"></button>
                                         }
                                         <input type="color" value="@brushColor" @onchange="OnCustomBrushColor"
                                                title="Custom color" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
                                     </div>
 
-                                    <div class="flex items-center gap-2 text-xs text-[#6b5c52]">
+                                    <div class="flex items-center gap-2 text-xs text-[#5c6e66]">
                                         <span>Size</span>
-                                        <input type="range" min="2" max="28" value="@brushSize" @oninput="OnBrushSizeChanged" class="w-20 accent-[#2c2420]" />
+                                        <input type="range" min="2" max="28" value="@brushSize" @oninput="OnBrushSizeChanged" class="w-20 accent-[#4a7c6f]" />
                                     </div>
                                 </div>
                             }
                             else
                             {
-                                <!-- Sticker Controls when Move Stickers is active -->
-                                <div class="flex items-center justify-between gap-3 pt-1 text-xs text-[#6b5c52]">
+                                <div class="flex items-center justify-between gap-3 pt-1 text-xs text-[#5c6e66]">
                                     <div class="flex items-center gap-2">
                                         <span>Sticker Size</span>
-                                        <input type="range" min="24" max="160" value="@stickerSize" @oninput="OnStickerSizeChanged" class="w-24 accent-[#2c2420]" />
+                                        <input type="range" min="24" max="160" value="@stickerSize" @oninput="OnStickerSizeChanged" class="w-24 accent-[#4a7c6f]" />
                                     </div>
                                     <button type="button" @onclick="DeleteSelectedSticker"
-                                            class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-medium cursor-pointer">
+                                            class="px-2.5 py-1 rounded-lg bg-[#b56576]/12 text-[#8c4353] hover:bg-[#b56576]/20 font-medium cursor-pointer">
                                         Remove Selected
                                     </button>
                                 </div>
                             }
                         </div>
 
-                        <!-- Stickers / Stamps Tray (Premade + Upload Custom) -->
+                        <!-- Stickers / Stamps Tray -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-[#6b5c52]">Click to Add Sticker / Stamp</span>
-                                <label class="text-xs font-medium text-amber-900 hover:text-amber-700 cursor-pointer">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#5c6e66]">Click to Add Sticker / Stamp</span>
+                                <label class="text-xs font-medium text-[#4a7c6f] hover:text-[#24322c] cursor-pointer">
                                     + Upload Sticker
                                     <InputFile OnChange="HandleStickerUpload" accept="image/*" class="hidden" />
                                 </label>
@@ -285,7 +283,7 @@
                                 {
                                     <button type="button" @onclick="() => AddStickerToCanvas(stamp.FilePath)"
                                             title="Add @stamp.Name"
-                                            class="w-11 h-11 p-1.5 rounded-xl bg-white border border-[#e5ddd0] hover:border-amber-800 hover:scale-105 transition cursor-pointer shrink-0">
+                                            class="w-11 h-11 p-1.5 rounded-xl bg-white border border-[#dce3da] hover:border-[#4a7c6f] hover:scale-105 transition cursor-pointer shrink-0">
                                         <img src="@stamp.FilePath" alt="@stamp.Name" class="w-full h-full object-contain" />
                                     </button>
                                 }
@@ -295,65 +293,62 @@
 
                     <!-- RIGHT: Book / Story Details -->
                     <div class="lg:col-span-6 space-y-5">
-                        <!-- Type Switcher -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-2">Project Type</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-2">Project Type</label>
                             <div class="grid grid-cols-2 gap-2">
                                 <button type="button" @onclick="() => editingProject.ProjectType = ProjectType.EBook"
-                                        class="py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer @(editingProject.ProjectType == ProjectType.EBook ? "bg-[#2c2420] text-white border-[#2c2420]" : "bg-white border-[#e5ddd0] text-[#6b5c52]")">
-                                    📖 E-Book I'm Reading
+                                        class="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer @(editingProject.ProjectType == ProjectType.EBook ? "bg-[#24322c] text-white border-[#24322c]" : "bg-white border-[#dce3da] text-[#5c6e66]")">
+                                    <AppIcon Name="book" Class="w-4 h-4" />
+                                    <span>E-Book I'm Reading</span>
                                 </button>
                                 <button type="button" @onclick="() => editingProject.ProjectType = ProjectType.Story"
-                                        class="py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer @(editingProject.ProjectType == ProjectType.Story ? "bg-[#2c2420] text-white border-[#2c2420]" : "bg-white border-[#e5ddd0] text-[#6b5c52]")">
-                                    ✍️ Story I'm Writing
+                                        class="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer @(editingProject.ProjectType == ProjectType.Story ? "bg-[#24322c] text-white border-[#24322c]" : "bg-white border-[#dce3da] text-[#5c6e66]")">
+                                    <AppIcon Name="pen" Class="w-4 h-4" />
+                                    <span>Story I'm Writing</span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Title -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">Title *</label>
-                            <InputText @bind-Value="editingProject.Title" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm focus:outline-none focus:border-amber-800" placeholder="e.g., Piranesi" />
-                            <ValidationMessage For="() => editingProject.Title" class="text-xs text-rose-700 mt-1" />
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1">Title *</label>
+                            <InputText @bind-Value="editingProject.Title" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#c7d3c4] text-sm focus:outline-none focus:border-[#4a7c6f]" placeholder="e.g., Piranesi" />
+                            <ValidationMessage For="() => editingProject.Title" class="text-xs text-[#b56576] mt-1" />
                         </div>
 
-                        <!-- Author -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1">
                                 @(editingProject.ProjectType == ProjectType.EBook ? "Author" : "Pen Name / Series")
                             </label>
-                            <InputText @bind-Value="editingProject.AuthorOrPenName" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm focus:outline-none focus:border-amber-800" placeholder="e.g., Susanna Clarke" />
+                            <InputText @bind-Value="editingProject.AuthorOrPenName" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#c7d3c4] text-sm focus:outline-none focus:border-[#4a7c6f]" placeholder="e.g., Susanna Clarke" />
                         </div>
 
-                        <!-- Current Progress & Target -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1">
                                     @(editingProject.ProjectType == ProjectType.EBook ? "Current Page" : "Current Words")
                                 </label>
-                                <InputNumber @bind-Value="editingProject.CurrentProgress" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm" />
+                                <InputNumber @bind-Value="editingProject.CurrentProgress" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#c7d3c4] text-sm" />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1">
                                     @(editingProject.ProjectType == ProjectType.EBook ? "Total Pages" : "Word Goal")
                                 </label>
-                                <InputNumber @bind-Value="editingProject.TotalTarget" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm" />
+                                <InputNumber @bind-Value="editingProject.TotalTarget" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#c7d3c4] text-sm" />
                             </div>
                         </div>
 
-                        <!-- Status & Rating -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">Status</label>
-                                <InputSelect @bind-Value="editingProject.Status" class="w-full px-3 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1">Status</label>
+                                <InputSelect @bind-Value="editingProject.Status" class="w-full px-3 py-2 rounded-xl bg-white border border-[#c7d3c4] text-sm">
                                     <option value="@ProjectStatus.Planned">Planned</option>
                                     <option value="@ProjectStatus.InProgress">In Progress</option>
                                     <option value="@ProjectStatus.Completed">Completed</option>
                                 </InputSelect>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-1">Rating (1–5)</label>
-                                <InputSelect @bind-Value="editingProject.Rating" class="w-full px-3 py-2 rounded-xl bg-white border border-[#ddd3c4] text-sm">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-1">Rating (1–5)</label>
+                                <InputSelect @bind-Value="editingProject.Rating" class="w-full px-3 py-2 rounded-xl bg-white border border-[#c7d3c4] text-sm">
                                     <option value="">Unrated</option>
                                     @for (int i = 1; i <= 5; i++)
                                     {
@@ -363,24 +358,23 @@
                             </div>
                         </div>
 
-                        <!-- Palette Accent Color -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#6b5c52] mb-2">Progress Bar &amp; Pill Color</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-2">Progress Bar &amp; Pill Color</label>
                             <div class="flex gap-2.5">
                                 @foreach (var color in paletteColors)
                                 {
                                     <button type="button" @onclick="() => editingProject.AccentColor = color"
-                                            class="w-7 h-7 rounded-full border-2 transition cursor-pointer @(editingProject.AccentColor == color ? "border-[#2c2420] scale-110" : "border-transparent")"
+                                            class="w-7 h-7 rounded-full border-2 transition cursor-pointer @(editingProject.AccentColor == color ? "border-[#24322c] scale-110" : "border-transparent")"
                                             style="background-color: @color;"></button>
                                 }
                             </div>
                         </div>
 
-                        <div class="flex justify-end gap-3 pt-6 border-t border-[#e5ddd0]">
-                            <button type="button" @onclick="CloseModal" class="px-4 py-2 rounded-xl text-sm text-[#6b5c52] hover:bg-[#ebe3d5] cursor-pointer">
+                        <div class="flex justify-end gap-3 pt-6 border-t border-[#dce3da]">
+                            <button type="button" @onclick="CloseModal" class="px-4 py-2 rounded-xl text-sm text-[#5c6e66] hover:bg-[#e1e8e0] cursor-pointer">
                                 Cancel
                             </button>
-                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2c2420] text-white text-sm font-medium hover:bg-[#433731] cursor-pointer">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#24322c] text-white text-sm font-medium hover:bg-[#34473f] cursor-pointer">
                                 Save to Library
                             </button>
                         </div>
@@ -401,18 +395,16 @@
     private bool pendingStudioInit = false;
     private CreativeProject editingProject = new();
 
-    // Quick progress updater state
     private int? updatingProgressId = null;
     private int quickProgressValue = 0;
 
-    // Cover Studio toolbar state
     private string activeTool = "brush";
-    private string brushColor = "#78350f";
+    private string brushColor = "#4a7c6f";
     private int brushSize = 6;
     private int stickerSize = 64;
 
-    private readonly string[] paletteColors = { "#b45309", "#be123c", "#3730a3", "#15803d", "#6d28d9", "#44403c" };
-    private readonly string[] brushColors = { "#78350f", "#be123c", "#312e81", "#14532d", "#f59e0b", "#ffffff", "#2c2420" };
+    private readonly string[] paletteColors = { "#4a7c6f", "#5b7399", "#846b8a", "#6b8e78", "#b56576", "#52606d" };
+    private readonly string[] brushColors = { "#4a7c6f", "#5b7399", "#846b8a", "#b56576", "#c9a66b", "#ffffff", "#24322c" };
 
     private IEnumerable<CreativeProject> FilteredProjects => activeFilter switch
     {
@@ -421,10 +413,7 @@
         _ => projects
     };
 
-    protected override async Task OnInitializedAsync()
-    {
-        await LoadDataAsync();
-    }
+    protected override async Task OnInitializedAsync() => await LoadDataAsync();
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -440,14 +429,8 @@
         isLoading = true;
         await using var db = await DbFactory.CreateDbContextAsync();
 
-        projects = await db.CreativeProjects
-            .OrderByDescending(p => p.CreatedAt)
-            .ToListAsync();
-
-        stamps = await db.VisualAssets
-            .Where(a => a.Category == AssetCategory.Stamp)
-            .OrderBy(a => a.Id)
-            .ToListAsync();
+        projects = await db.CreativeProjects.OrderByDescending(p => p.CreatedAt).ToListAsync();
+        stamps = await db.VisualAssets.Where(a => a.Category == AssetCategory.Stamp).OrderBy(a => a.Id).ToListAsync();
 
         isLoading = false;
     }
@@ -491,7 +474,6 @@
 
     private void CloseModal() => showModal = false;
 
-    // --- Quick Progress Bar Update ---
     private void StartQuickProgress(CreativeProject project)
     {
         updatingProgressId = project.Id;
@@ -520,7 +502,6 @@
         await LoadDataAsync();
     }
 
-    // --- Cover Studio JS Interop ---
     private async Task SetTool(string tool)
     {
         activeTool = tool;
@@ -628,8 +609,6 @@
     {
         await using var db = await DbFactory.CreateDbContextAsync();
 
-        string? oldCoverUrl = editingProject.CoverImageUrl;
-
         var exportedDataUrl = await JS.InvokeAsync<string?>("coverStudio.exportImageIfModified");
         if (!string.IsNullOrWhiteSpace(exportedDataUrl))
         {
@@ -659,7 +638,6 @@
             var existing = await db.CreativeProjects.FindAsync(editingProject.Id);
             if (existing is not null)
             {
-                // Clean up old cover image from MediaFiles if it changed
                 if (existing.CoverImageUrl != editingProject.CoverImageUrl
                     && existing.CoverImageUrl?.StartsWith("/media/") == true
                     && Guid.TryParse(existing.CoverImageUrl.Replace("/media/", ""), out var oldMediaId))
