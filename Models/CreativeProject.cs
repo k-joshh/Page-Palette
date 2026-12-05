@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Page___Palette.Models;
 
-// represents an ebook the user is reading / story the user is writing
+// represents an e-book the user is reading or a story they're writing
 public class CreativeProject
 {
     public int Id { get; set; }
@@ -20,10 +20,10 @@ public class CreativeProject
 
     public ProjectStatus Status { get; set; } = ProjectStatus.InProgress;
 
-    // Total pages (for E-Books) or target word count (for Stories)
+    // total pages (e-books) or target word count (stories)
     public int TotalTarget { get; set; }
 
-    // Current page read or current words written
+    // current page read or words written so far
     public int CurrentProgress { get; set; }
 
     [Range(1, 5)]
@@ -35,7 +35,7 @@ public class CreativeProject
     [MaxLength(20)]
     public string AccentColor { get; set; } = "#d97706";
 
-    // Feature 1: Custom Stamp & Border Frame
+    // optional stamp & frame from the cover studio
     public int? StampId { get; set; }
     public VisualAsset? Stamp { get; set; }
 
@@ -45,6 +45,5 @@ public class CreativeProject
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? CompletedAt { get; set; }
 
-    // Navigation property
     public List<CreativeSession> Sessions { get; set; } = new();
 }

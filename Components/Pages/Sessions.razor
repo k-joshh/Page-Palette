@@ -7,7 +7,6 @@
 <PageTitle>Session Logger — Page & Palette</PageTitle>
 
 <div class="space-y-8">
-    <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-3xl font-semibold text-[#24322c]">Session Logger</h1>
@@ -23,7 +22,7 @@
         </button>
     </div>
 
-    <!-- Filter Bar -->
+    <!-- project filter bar -->
     <div class="flex flex-wrap items-center justify-between gap-4 bg-[#edf1ec] border border-[#dce3da] rounded-2xl p-4">
         <div class="flex items-center gap-3">
             <span class="text-xs font-semibold uppercase tracking-wider text-[#5c6e66]">Filter by Project:</span>
@@ -41,7 +40,7 @@
         </span>
     </div>
 
-    <!-- Sessions Timeline -->
+    <!-- logged sessions timeline -->
     @if (isLoading)
     {
         <div class="text-center py-16 text-[#86968e]">Loading your session history...</div>
@@ -113,7 +112,7 @@
                         </div>
                     </div>
 
-                    <!-- Mood Ratings (1-5) -->
+                    <!-- 1-5 mood ratings -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#f5f7f4] p-3.5 rounded-xl border border-[#e6ece4]">
                         <div>
                             <div class="flex justify-between text-xs text-[#5c6e66] mb-1">
@@ -155,7 +154,7 @@
                         </div>
                     </div>
 
-                    <!-- Soundtrack & Mood Tags Row -->
+                    <!-- linked soundtrack & mood tags -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
                             @if (session.Soundtrack is not null)
@@ -209,7 +208,7 @@
     }
 </div>
 
-<!-- Log Session Modal -->
+<!-- log new session modal -->
 @if (showModal)
 {
     <div class="fixed inset-0 z-50 bg-[#1a2420]/45 backdrop-blur-xs flex items-center justify-center p-4">
@@ -505,6 +504,7 @@
         isFetchingLink = true;
         linkStatusMessage = null;
 
+        // grab title/artist from spotify, youtube, or apple music links
         var result = await MetadataService.FetchFromUrlAsync(newSoundtrack.ExternalUrl);
         newSoundtrack.Platform = result.Platform;
 
@@ -607,6 +607,7 @@
 
         db.CreativeSessions.Add(newSession);
 
+        // optionally bump the project's overall progress & mark completed if target is hit
         if (alsoUpdateProjectProgress && newSession.AmountCompleted > 0)
         {
             var proj = await db.CreativeProjects

@@ -88,7 +88,7 @@
             return;
         }
 
-        // Assign any existing pre-account rows in Supabase to the very first registered user
+        // claim any older rows without a user id for the first person who signs up
         await using var db = await DbFactory.CreateDbContextAsync();
         if (await db.Users.CountAsync() == 1)
         {

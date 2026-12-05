@@ -10,7 +10,7 @@ window.receiptGenerator = {
                 cacheBust: true
             });
         } catch {
-            // Fallback if external Google Fonts stylesheet blocks font inlining
+            // fallback if external google fonts stylesheet blocks font inlining
             dataUrl = await htmlToImage.toPng(node, {
                 pixelRatio: 2,
                 skipFonts: true,

@@ -8,6 +8,7 @@ window.insightsCharts = (() => {
         }
     }
 
+    // bar chart: pace (pages or words per hour) by music genre
     function renderGenreBarChart(canvasId, labels, values, unitLabel) {
         const el = document.getElementById(canvasId);
         if (!el || typeof Chart === 'undefined') return;
@@ -59,6 +60,7 @@ window.insightsCharts = (() => {
         });
     }
 
+    // line chart: minutes spent & amount completed over active days
     function renderHabitsLineChart(canvasId, labels, minutesData, amountData, amountLabel) {
         const el = document.getElementById(canvasId);
         if (!el || typeof Chart === 'undefined') return;

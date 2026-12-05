@@ -104,7 +104,7 @@ window.coverStudio = (() => {
             return;
         }
 
-        // Brush or Eraser
+        // brush or eraser stroke
         savePaintSnapshot();
         hasModified = true;
         drawStroke(pos, pos);
@@ -162,11 +162,11 @@ window.coverStudio = (() => {
         const w = canvas.width;
         const h = canvas.height;
 
-        // 1. White border & canvas base
+        // 1. white border & canvas base
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
 
-        // 2. Inner cover image or blank canvas guide
+        // 2. inner cover image or blank canvas guide
         const innerX = BORDER;
         const innerY = BORDER;
         const innerW = w - BORDER * 2;
@@ -176,7 +176,7 @@ window.coverStudio = (() => {
             if (coverIsFullCanvas) {
                 ctx.drawImage(coverImg, 0, 0, w, h);
             } else {
-                // Draw uploaded cover centered & cropped inside the white border
+                // draw uploaded cover centered & cropped inside the white border
                 ctx.save();
                 ctx.beginPath();
                 ctx.rect(innerX, innerY, innerW, innerH);
@@ -201,7 +201,7 @@ window.coverStudio = (() => {
                 ctx.restore();
             }
         } else {
-            // Blank inner canvas look
+            // blank inner canvas look
             ctx.fillStyle = '#faf7f2';
             ctx.fillRect(innerX, innerY, innerW, innerH);
 
@@ -220,10 +220,10 @@ window.coverStudio = (() => {
             }
         }
 
-        // 3. Hand-painted strokes (covers both border & cover!)
+        // 3. hand-painted strokes (covers both border & cover)
         ctx.drawImage(paintCanvas, 0, 0);
 
-        // 4. Stickers / Stamps
+        // 4. stickers / stamps
         for (const s of stickers) {
             const half = s.size / 2;
             ctx.drawImage(s.img, s.x - half, s.y - half, s.size, s.size);

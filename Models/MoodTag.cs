@@ -10,7 +10,7 @@ public class MoodTag
     public ApplicationUser? User { get; set; }
 
     [Required, MaxLength(50)]
-    public string Name { get; set; } = string.Empty; // e.g., "rainy-day", "cozy"
+    public string Name { get; set; } = string.Empty; // e.g. "rainy-day", "cozy"
 
     [MaxLength(20)]
     public string ColorHex { get; set; } = "#e5e7eb";

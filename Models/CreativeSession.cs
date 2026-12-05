@@ -20,19 +20,19 @@ public class CreativeSession
     [Range(1, 1440)]
     public int DurationMinutes { get; set; }
 
-    // Pages read (if E-Book) or words written (if Story)
+    // pages read (e-book) or words written (story) in this session
     [Range(0, 100000)]
     public int AmountCompleted { get; set; }
 
-    // Feature 2: Mood Ratings (1-5)
+    // 1-5 mood ratings for the session vibe
     [Range(1, 5)]
-    public int PacingRating { get; set; } = 3; // 1 = Slow Burn, 5 = Fast-Paced
+    public int PacingRating { get; set; } = 3; // 1 = slow burn, 5 = fast-paced
 
     [Range(1, 5)]
-    public int CozyDarkRating { get; set; } = 3; // 1 = Cozy/Light, 5 = Dark/Heavy
+    public int CozyDarkRating { get; set; } = 3; // 1 = cozy/light, 5 = dark/heavy
 
     [Range(1, 5)]
-    public int EmotionalWeightRating { get; set; } = 3; // 1 = Casual, 5 = Intense
+    public int EmotionalWeightRating { get; set; } = 3; // 1 = casual, 5 = intense
 
     [MaxLength(1000)]
     public string? Notes { get; set; }

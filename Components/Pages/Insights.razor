@@ -6,7 +6,7 @@
 <PageTitle>Vibe Insights — Page & Palette</PageTitle>
 
 <div class="space-y-8">
-    <!-- Header + E-Book / Story Switcher -->
+    <!-- header & reading/writing toggle -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-3xl font-semibold text-[#24322c]">Vibe &amp; Soundtrack Insights</h1>
@@ -52,7 +52,7 @@
         var totalSessions = genreInsights.Sum(g => g.SessionCount);
         var overallPace = totalMinutes > 0 ? Math.Round(totalAmount / (totalMinutes / 60.0), 1) : 0;
 
-        <!-- Calm Highlight Banner -->
+        <!-- top genre highlight -->
         <div class="bg-gradient-to-r from-[#24322c] to-[#394f46] text-[#f5f7f4] rounded-2xl p-6 md:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <span class="text-[11px] uppercase tracking-widest text-[#a7cfc3] font-semibold">Key Correlation Discovered</span>
@@ -81,7 +81,7 @@
             </div>
         </div>
 
-        <!-- Interactive Charts Row -->
+        <!-- chart.js graphs -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="bg-white border border-[#dce3da] rounded-2xl p-6 shadow-xs">
                 <div class="mb-4">
@@ -104,7 +104,7 @@
             </div>
         </div>
 
-        <!-- Top Soundtracks Leaderboard + Genre Breakdown -->
+        <!-- soundtracks leaderboard & genre table -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-7 bg-white border border-[#dce3da] rounded-2xl p-6 shadow-xs space-y-4">
                 <div>
@@ -225,6 +225,7 @@
 
         await using var db = await DbFactory.CreateDbContextAsync();
 
+        // group sessions by music genre to see which ones give the best pace
         genreInsights = await db.Database.SqlQuery<GenreInsightDto>($@"
             SELECT
                 COALESCE(st.""Genre"", 'Silent / No Music') AS ""Genre"",
@@ -242,6 +243,7 @@
             ORDER BY ""AmountPerHour"" DESC
         ").ToListAsync();
 
+        // top soundtracks ranked by pages/words per hour
         topSoundtracks = await db.Database.SqlQuery<SoundtrackInsightDto>($@"
             SELECT
                 st.""Title"" AS ""Title"",

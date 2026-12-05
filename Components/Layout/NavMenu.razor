@@ -1,6 +1,6 @@
-﻿<aside class="print:hidden w-full md:w-64 shrink-0 md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-[#edf1ec] border-b md:border-b-0 md:border-r border-[#dce3da] flex flex-col justify-between p-5">
+<aside class="print:hidden w-full md:w-64 shrink-0 md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-[#edf1ec] border-b md:border-b-0 md:border-r border-[#dce3da] flex flex-col justify-between p-5">
     <div>
-        <!-- Brand Header -->
+        <!-- logo / app title -->
         <a href="/" class="flex items-center gap-3 mb-8 group">
             <div class="w-10 h-10 rounded-xl bg-[#4a7c6f]/12 border border-[#4a7c6f]/25 flex items-center justify-center p-1.5 group-hover:scale-105 transition">
                 <img src="/images/stamps/open-book.svg" alt="Page & Palette" class="w-full h-full object-contain" />
@@ -15,7 +15,7 @@
             </div>
         </a>
 
-        <!-- Navigation Links -->
+        <!-- sidebar nav links -->
         <nav class="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0">
             <NavLink href="" Match="NavLinkMatch.All"
                      class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#55675f] hover:bg-[#e1e8e0] hover:text-[#24322c] transition whitespace-nowrap"
@@ -54,7 +54,7 @@
         </nav>
     </div>
 
-    <!-- Account Footer -->
+    <!-- signed-in user info & sign out -->
     <div class="hidden md:block pt-5 border-t border-[#dce3da] space-y-3">
         <AuthorizeView>
             <Authorized>

@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Page___Palette.Models;
 
-// stores music from music streaming platforms
+// music track or playlist linked to a reading/writing session
 public class Soundtrack
 {
     public int Id { get; set; }
@@ -19,7 +19,7 @@ public class Soundtrack
     public MusicPlatform Platform { get; set; } = MusicPlatform.Spotify;
 
     [Required, MaxLength(80)]
-    public string Genre { get; set; } = string.Empty; // Used for Feature 3 insights!
+    public string Genre { get; set; } = string.Empty; // used for vibe insights charts
 
     [MaxLength(500)]
     public string? ExternalUrl { get; set; }

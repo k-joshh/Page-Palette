@@ -21,6 +21,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     {
         base.OnModelCreating(modelBuilder);
 
+        // store enums as strings in postgres so they're easier to read
         modelBuilder.Entity<CreativeProject>()
             .Property(p => p.ProjectType)
             .HasConversion<string>();
@@ -37,6 +38,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             .Property(s => s.Platform)
             .HasConversion<string>();
 
+        // keep projects/sessions intact if a stamp, frame, or soundtrack gets deleted
         modelBuilder.Entity<CreativeProject>()
             .HasOne(p => p.Stamp)
             .WithMany()
@@ -55,7 +57,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(s => s.SoundtrackId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        // Allow different users to create custom tags with the same name
+        // allow different users to create custom tags with the same name
         modelBuilder.Entity<MoodTag>()
             .HasIndex(m => new { m.UserId, m.Name })
             .IsUnique();

@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
-namespace Page___Palette.Models; // <-- Match your namespace
+namespace Page___Palette.Models;
 
 public class ApplicationUser : IdentityUser
 {

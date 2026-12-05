@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Page___Palette.Models;
 
-// stores custom hand-drawn icons/stamps and border frames
+// stickers/stamps and border frames for the cover studio
 public class VisualAsset
 {
     public int Id { get; set; }
@@ -16,7 +16,7 @@ public class VisualAsset
     public AssetCategory Category { get; set; }
 
     [Required, MaxLength(255)]
-    public string FilePath { get; set; } = string.Empty; // e.g., "/images/stamps/mug.svg"
+    public string FilePath { get; set; } = string.Empty; // e.g. "/images/stamps/mug.svg"
 
     [MaxLength(200)]
     public string? Description { get; set; }

@@ -6,7 +6,6 @@
 <PageTitle>Reading Receipts — Page & Palette</PageTitle>
 
 <div class="space-y-8">
-    <!-- Header (hidden when printing) -->
     <div class="print:hidden">
         <h1 class="text-3xl font-semibold text-[#24322c]">Reading &amp; Writing Receipts</h1>
         <p class="text-sm text-[#5c6e66] mt-1">
@@ -32,7 +31,7 @@
     else
     {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- LEFT: Receipt Customizer Controls -->
+            <!-- left: receipt styling & toggles -->
             <div class="print:hidden lg:col-span-5 bg-[#edf1ec] border border-[#dce3da] rounded-2xl p-6 space-y-5">
                 <h2 class="text-lg font-semibold text-[#24322c]">Customize Receipt</h2>
 
@@ -92,7 +91,7 @@
                 </div>
             </div>
 
-            <!-- RIGHT: Receiptify-Style Summary Card -->
+            <!-- right: live receipt preview -->
             @if (SelectedProject is not null)
             {
                 var p = SelectedProject;

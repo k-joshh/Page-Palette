@@ -11,6 +11,7 @@ public static class DbSeeder
         var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<AppDbContext>>();
         await using var db = await factory.CreateDbContextAsync();
 
+        // seed default stamps & frames if none exist yet
         if (!await db.VisualAssets.AnyAsync())
         {
             db.VisualAssets.AddRange(
@@ -23,6 +24,7 @@ public static class DbSeeder
             );
         }
 
+        // seed starter mood tags
         if (!await db.MoodTags.AnyAsync())
         {
             db.MoodTags.AddRange(

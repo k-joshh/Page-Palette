@@ -8,7 +8,7 @@ using Page___Palette.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// blazor setup (bumped max message size so cover uploads don't fail)
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddHubOptions(options =>
@@ -16,7 +16,7 @@ builder.Services.AddRazorComponents()
         options.MaximumReceiveMessageSize = 10 * 1024 * 1024;
     });
 
-// Add Supabase PostgreSQL connection
+// connect to supabase postgres
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
@@ -26,6 +26,7 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 builder.Services.AddScoped<AppDbContext>(sp =>
     sp.GetRequiredService<IDbContextFactory<AppDbContext>>().CreateDbContext());
 
+// auth & identity config
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
     options.Password.RequireDigit = false;
@@ -58,13 +59,12 @@ builder.Services.AddHttpClient<SoundtrackMetadataService>();
 
 var app = builder.Build();
 
+// seed default stamps, frames, and mood tags
 await DbSeeder.SeedAsync(app.Services);
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
@@ -74,6 +74,7 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
+// serve user-uploaded cover images from postgres
 app.MapGet("/media/{id:guid}", async (Guid id, ClaimsPrincipal user, IDbContextFactory<AppDbContext> dbFactory) =>
 {
     var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);

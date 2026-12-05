@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Page___Palette.Models; // <-- Match your namespace
+namespace Page___Palette.Models;
 
 public class MediaFile
 {

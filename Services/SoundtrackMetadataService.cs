@@ -88,7 +88,7 @@ public class SoundtrackMetadataService
 
     private async Task<SoundtrackMetadataResult> FetchYouTubeAsync(string url)
     {
-        // Normalize music.youtube.com so YouTube's oEmbed endpoint accepts it cleanly
+        // normalize music.youtube.com so youtube's oembed endpoint accepts it
         var normalizedUrl = url.Replace("music.youtube.com", "www.youtube.com", StringComparison.OrdinalIgnoreCase);
         var endpoint = $"https://www.youtube.com/oembed?url={Uri.EscapeDataString(normalizedUrl)}&format=json";
 
@@ -123,7 +123,7 @@ public class SoundtrackMetadataService
 
         string? rawTitle = match.Success ? WebUtility.HtmlDecode(match.Groups[1].Value) : null;
 
-        // Clean Apple Music suffix like "Song Name by Artist on Apple Music"
+        // strip out the "song by artist on apple music" suffix
         string? title = rawTitle;
         string? artist = null;
 
