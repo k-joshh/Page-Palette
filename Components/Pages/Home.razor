@@ -1,23 +1,256 @@
 ﻿@page "/"
+@inject IDbContextFactory<AppDbContext> DbFactory
 
-<PageTitle>Page & Palette</PageTitle>
+<PageTitle>Dashboard — Page & Palette</PageTitle>
 
-<div class="space-y-6">
-    <div class="bg-[#f4efe6] border border-[#e5ddd0] rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+<div class="space-y-8">
+    <!-- Hero Banner -->
+    <div class="bg-[#f4efe6] border border-[#e5ddd0] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
             <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold mb-1">
-                Personal Creative Database
+                Personal Creative Studio
             </p>
             <h1 class="text-3xl md:text-4xl font-semibold text-[#2c2420]">
-                Welcome to Page &amp; Palette
+                Page &amp; Palette Dashboard
             </h1>
-            <p class="text-[#6b5c52] mt-2 max-w-xl">
-                Track the e-books you read, the stories you write, and the soundtracks that power your sessions.
+            <p class="text-sm text-[#6b5c52] mt-2 max-w-xl">
+                Track the e-books you read, the stories you write, your hand-painted covers, and the soundtracks behind every session.
             </p>
+
+            <div class="flex flex-wrap gap-2.5 mt-5">
+                <a href="library"
+                   class="px-4 py-2 rounded-xl bg-[#2c2420] text-[#faf7f2] text-xs font-medium hover:bg-[#433731] transition">
+                    📚 Open Library
+                </a>
+                <a href="sessions"
+                   class="px-4 py-2 rounded-xl bg-amber-900 text-white text-xs font-medium hover:bg-amber-800 transition">
+                    🎧 Log a Session
+                </a>
+                <a href="insights"
+                   class="px-4 py-2 rounded-xl bg-white border border-[#ddd3c4] text-[#2c2420] text-xs font-medium hover:bg-[#faf7f2] transition">
+                    📊 Vibe Insights
+                </a>
+                <a href="receipts"
+                   class="px-4 py-2 rounded-xl bg-white border border-[#ddd3c4] text-[#2c2420] text-xs font-medium hover:bg-[#faf7f2] transition">
+                    🧾 Print Receipt
+                </a>
+            </div>
         </div>
-        <div class="flex gap-3">
+
+        <div class="flex gap-3 shrink-0">
             <img src="/images/stamps/cozy-mug.svg" class="w-14 h-14 p-2 bg-[#faf7f2] rounded-xl border border-[#e5ddd0]" alt="Cozy Mug" />
             <img src="/images/stamps/quill-ink.svg" class="w-14 h-14 p-2 bg-[#faf7f2] rounded-xl border border-[#e5ddd0]" alt="Quill" />
+            <img src="/images/stamps/crescent-moon.svg" class="w-14 h-14 p-2 bg-[#faf7f2] rounded-xl border border-[#e5ddd0]" alt="Moon" />
         </div>
     </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-12 text-[#8c7b70]">Loading your studio stats...</div>
+    }
+    else
+    {
+        var ebooks = projects.Where(p => p.ProjectType == ProjectType.EBook).ToList();
+        var stories = projects.Where(p => p.ProjectType == ProjectType.Story).ToList();
+        var totalHours = Math.Round(sessions.Sum(s => s.DurationMinutes) / 60.0, 1);
+        var totalWordsWritten = stories.Sum(s => s.CurrentProgress);
+        var topGenre = sessions
+            .Where(s => s.Soundtrack is not null)
+            .GroupBy(s => s.Soundtrack!.Genre)
+            .OrderByDescending(g => g.Count())
+            .Select(g => g.Key)
+            .FirstOrDefault() ?? "None yet";
+
+        var activeProjects = projects
+            .Where(p => p.Status == ProjectStatus.InProgress)
+            .Take(3)
+            .ToList();
+
+        var topTags = sessions
+            .SelectMany(s => s.MoodTags)
+            .GroupBy(t => new { t.Name, t.ColorHex })
+            .Select(g => new { g.Key.Name, g.Key.ColorHex, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .Take(8)
+            .ToList();
+
+        <!-- 4 KPI Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-5 shadow-xs">
+                <span class="text-xs uppercase tracking-wider text-[#8c7b70] font-semibold">E-Books</span>
+                <div class="text-2xl font-bold text-[#2c2420] mt-1">@ebooks.Count</div>
+                <p class="text-xs text-[#6b5c52] mt-1">
+                    @ebooks.Count(b => b.Status == ProjectStatus.Completed) completed
+                </p>
+            </div>
+
+            <div class="bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-5 shadow-xs">
+                <span class="text-xs uppercase tracking-wider text-[#8c7b70] font-semibold">Stories &amp; Words</span>
+                <div class="text-2xl font-bold text-[#2c2420] mt-1">@stories.Count</div>
+                <p class="text-xs text-[#6b5c52] mt-1">
+                    @totalWordsWritten.ToString("N0") words drafted
+                </p>
+            </div>
+
+            <div class="bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-5 shadow-xs">
+                <span class="text-xs uppercase tracking-wider text-[#8c7b70] font-semibold">Creative Time</span>
+                <div class="text-2xl font-bold text-amber-900 mt-1">@totalHours hrs</div>
+                <p class="text-xs text-[#6b5c52] mt-1">
+                    across @sessions.Count session(s)
+                </p>
+            </div>
+
+            <div class="bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-5 shadow-xs">
+                <span class="text-xs uppercase tracking-wider text-[#8c7b70] font-semibold">Top Music Genre</span>
+                <div class="text-2xl font-bold text-[#2c2420] mt-1 truncate">@topGenre</div>
+                <p class="text-xs text-[#6b5c52] mt-1">
+                    most frequently played
+                </p>
+            </div>
+        </div>
+
+        <!-- Currently Reading & Writing Shelf -->
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-semibold text-[#2c2420]">Currently Reading &amp; Writing</h2>
+                <a href="library" class="text-xs font-semibold text-amber-900 hover:underline">View All →</a>
+            </div>
+
+            @if (!activeProjects.Any())
+            {
+                <div class="bg-[#f4efe6] border border-dashed border-[#d6cbb9] rounded-2xl p-8 text-center text-sm text-[#6b5c52]">
+                    No projects marked as <strong>In Progress</strong> right now. Visit <a href="library" class="underline font-medium text-[#2c2420]">Library &amp; Stories</a> to start one!
+                </div>
+            }
+            else
+            {
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    @foreach (var proj in activeProjects)
+                    {
+                        var pct = proj.TotalTarget > 0
+                            ? Math.Min(100, (int)Math.Round((double)proj.CurrentProgress / proj.TotalTarget * 100))
+                            : 0;
+
+                        <div class="bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-4 flex gap-4 items-center shadow-xs">
+                            @if (!string.IsNullOrWhiteSpace(proj.CoverImageUrl))
+                            {
+                                <img src="@proj.CoverImageUrl" alt="@proj.Title"
+                                     class="w-20 aspect-[320/440] object-cover rounded-lg border border-[#e5ddd0] shrink-0 bg-white" />
+                            }
+                            else
+                            {
+                                <div class="w-20 aspect-[320/440] rounded-lg border border-[#e5ddd0] bg-white p-1.5 shrink-0 flex">
+                                    <div class="flex-1 bg-[#faf7f2] border border-dashed border-[#d6cbb9] rounded flex items-center justify-center text-[10px] text-[#8c7b70] text-center p-1">
+                                        Blank
+                                    </div>
+                                </div>
+                            }
+
+                            <div class="min-w-0 flex-1 space-y-2">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                                      style="background-color: @(proj.AccentColor)22; color: @proj.AccentColor;">
+                                    @(proj.ProjectType == ProjectType.EBook ? "E-Book" : "Story")
+                                </span>
+                                <h3 class="text-base font-semibold text-[#2c2420] truncate">@proj.Title</h3>
+                                <div>
+                                    <div class="flex justify-between text-[11px] text-[#6b5c52] mb-1">
+                                        <span>@proj.CurrentProgress / @proj.TotalTarget</span>
+                                        <span class="font-semibold">@pct%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-[#ede6da] overflow-hidden">
+                                        <div class="h-full rounded-full" style="width: @pct%; background-color: @proj.AccentColor;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Bottom Grid: Recent Sessions + Mood Tag Cloud -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Recent Sessions -->
+            <div class="lg:col-span-8 bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-6 space-y-4 shadow-xs">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-semibold text-[#2c2420]">Recent Sessions</h2>
+                    <a href="sessions" class="text-xs font-semibold text-amber-900 hover:underline">Log New →</a>
+                </div>
+
+                @if (!sessions.Any())
+                {
+                    <p class="text-sm text-[#8c7b70] py-4">No sessions logged yet.</p>
+                }
+                else
+                {
+                    <div class="space-y-2.5">
+                        @foreach (var s in sessions.Take(4))
+                        {
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#faf7f2] border border-[#efe9df]">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-[#2c2420] truncate">@s.CreativeProject.Title</p>
+                                    <p class="text-xs text-[#6b5c52] truncate">
+                                        @s.SessionDate.ToLocalTime().ToString("MMM dd")
+                                        @if (s.Soundtrack is not null)
+                                        {
+                                            <span> • 🎵 @s.Soundtrack.Title (@s.Soundtrack.Genre)</span>
+                                        }
+                                    </p>
+                                </div>
+                                <div class="text-xs font-semibold text-amber-900 shrink-0">
+                                    +@s.AmountCompleted @(s.CreativeProject.ProjectType == ProjectType.EBook ? "pgs" : "wds") • @s.DurationMinutes min
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- Mood Tag Cloud -->
+            <div class="lg:col-span-4 bg-[#fffdf9] border border-[#e5ddd0] rounded-2xl p-6 space-y-4 shadow-xs">
+                <h2 class="text-xl font-semibold text-[#2c2420]">Your Mood Palette</h2>
+                @if (!topTags.Any())
+                {
+                    <p class="text-sm text-[#8c7b70]">Tag sessions with moods like #cozy or #rainy-day to see your palette here.</p>
+                }
+                else
+                {
+                    <div class="flex flex-wrap gap-2">
+                        @foreach (var tag in topTags)
+                        {
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium text-[#2c2420]"
+                                  style="background-color: @tag.ColorHex;">
+                                #@tag.Name <span class="opacity-65">(@tag.Count)</span>
+                            </span>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
 </div>
+
+@code {
+    private List<CreativeProject> projects = new();
+    private List<CreativeSession> sessions = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        projects = await db.CreativeProjects
+            .OrderByDescending(p => p.CreatedAt)
+            .ToListAsync();
+
+        sessions = await db.CreativeSessions
+            .Include(s => s.CreativeProject)
+            .Include(s => s.Soundtrack)
+            .Include(s => s.MoodTags)
+            .OrderByDescending(s => s.SessionDate)
+            .ToListAsync();
+
+        isLoading = false;
+    }
+}

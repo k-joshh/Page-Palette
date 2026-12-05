@@ -140,5 +140,5 @@ C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPale
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\ref\Page_&_Palette.dll
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\6ljkln0ljv-{0}-mdr7jsb5nf-mdr7jsb5nf.gz
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\20i1rbzcrb-{0}-yokzl94x42-yokzl94x42.gz
-C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\nlz9yl2lji-{0}-k2cwc3k6sb-k2cwc3k6sb.gz
 C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\8ud3uzqfnc-{0}-55p99vtd8k-55p99vtd8k.gz
+C:\Users\Khylle\Documents\BSCS\3rd Year\SEM 1\CSIT321\PageAndPalette\PageAndPalette\obj\Debug\net10.0\compressed\nlz9yl2lji-{0}-jd5go4avgt-jd5go4avgt.gz
