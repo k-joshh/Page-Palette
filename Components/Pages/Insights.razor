@@ -1,4 +1,5 @@
 @page "/insights"
+@attribute [Authorize]
 @inject IDbContextFactory<AppDbContext> DbFactory
 @inject IJSRuntime JS
 
@@ -169,6 +170,9 @@
 </div>
 
 @code {
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+
     private string selectedType = "EBook";
     private bool isLoading = true;
     private bool shouldRenderCharts = false;
@@ -216,6 +220,9 @@
     private async Task LoadInsightsAsync()
     {
         isLoading = true;
+        var auth = await AuthStateTask;
+        var userId = auth.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         await using var db = await DbFactory.CreateDbContextAsync();
 
         genreInsights = await db.Database.SqlQuery<GenreInsightDto>($@"
@@ -230,7 +237,7 @@
             FROM ""CreativeSessions"" cs
             INNER JOIN ""CreativeProjects"" cp ON cs.""CreativeProjectId"" = cp.""Id""
             LEFT JOIN ""Soundtracks"" st ON cs.""SoundtrackId"" = st.""Id""
-            WHERE cp.""ProjectType"" = {selectedType}
+            WHERE cp.""ProjectType"" = {selectedType} AND cp.""UserId"" = {userId}
             GROUP BY COALESCE(st.""Genre"", 'Silent / No Music')
             ORDER BY ""AmountPerHour"" DESC
         ").ToListAsync();
@@ -246,7 +253,7 @@
             FROM ""CreativeSessions"" cs
             INNER JOIN ""CreativeProjects"" cp ON cs.""CreativeProjectId"" = cp.""Id""
             INNER JOIN ""Soundtracks"" st ON cs.""SoundtrackId"" = st.""Id""
-            WHERE cp.""ProjectType"" = {selectedType}
+            WHERE cp.""ProjectType"" = {selectedType} AND cp.""UserId"" = {userId}
             GROUP BY st.""Id"", st.""Title"", st.""Platform"", st.""Genre""
             ORDER BY ""AmountPerHour"" DESC
             LIMIT 6
@@ -266,7 +273,7 @@
                     COALESCE(SUM(cs.""AmountCompleted""), 0)::int AS ""TotalAmount""
                 FROM ""CreativeSessions"" cs
                 INNER JOIN ""CreativeProjects"" cp ON cs.""CreativeProjectId"" = cp.""Id""
-                WHERE cp.""ProjectType"" = {selectedType}
+                WHERE cp.""ProjectType"" = {selectedType} AND cp.""UserId"" = {userId}
                 GROUP BY (cs.""SessionDate"" AT TIME ZONE 'UTC')::date
                 ORDER BY ""IsoDate"" DESC
                 LIMIT 14

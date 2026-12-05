@@ -1,4 +1,5 @@
 @page "/receipts"
+@attribute [Authorize]
 @inject IDbContextFactory<AppDbContext> DbFactory
 @inject IJSRuntime JS
 
@@ -296,6 +297,9 @@
 </div>
 
 @code {
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+
     private List<CreativeProject> projects = new();
     private int selectedProjectId;
     private bool isLoading = true;
@@ -310,9 +314,13 @@
     protected override async Task OnInitializedAsync()
     {
         isLoading = true;
+        var auth = await AuthStateTask;
+        var userId = auth.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         await using var db = await DbFactory.CreateDbContextAsync();
 
         projects = await db.CreativeProjects
+            .Where(p => p.UserId == userId)
             .Include(p => p.Sessions)
                 .ThenInclude(s => s.Soundtrack)
             .Include(p => p.Sessions)

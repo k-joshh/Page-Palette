@@ -1,4 +1,5 @@
 @page "/sessions"
+@attribute [Authorize]
 @using Page___Palette.Services
 @inject IDbContextFactory<AppDbContext> DbFactory
 @inject SoundtrackMetadataService MetadataService
@@ -402,6 +403,10 @@
 }
 
 @code {
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+
+    private string? currentUserId;
     private List<CreativeProject> projects = new();
     private List<CreativeSession> sessions = new();
     private List<Soundtrack> soundtracks = new();
@@ -436,13 +441,28 @@
     private async Task LoadDataAsync()
     {
         isLoading = true;
+        var auth = await AuthStateTask;
+        currentUserId = auth.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         await using var db = await DbFactory.CreateDbContextAsync();
 
-        projects = await db.CreativeProjects.OrderBy(p => p.Title).ToListAsync();
-        soundtracks = await db.Soundtracks.OrderBy(s => s.Title).ToListAsync();
-        allMoodTags = await db.MoodTags.OrderBy(t => t.Name).ToListAsync();
+        projects = await db.CreativeProjects
+            .Where(p => p.UserId == currentUserId)
+            .OrderBy(p => p.Title)
+            .ToListAsync();
+
+        soundtracks = await db.Soundtracks
+            .Where(s => s.UserId == currentUserId)
+            .OrderBy(s => s.Title)
+            .ToListAsync();
+
+        allMoodTags = await db.MoodTags
+            .Where(t => t.UserId == null || t.UserId == currentUserId)
+            .OrderBy(t => t.Name)
+            .ToListAsync();
 
         sessions = await db.CreativeSessions
+            .Where(s => s.UserId == currentUserId)
             .Include(s => s.CreativeProject)
             .Include(s => s.Soundtrack)
             .Include(s => s.MoodTags)
@@ -523,12 +543,15 @@
         if (string.IsNullOrWhiteSpace(cleaned)) return;
 
         await using var db = await DbFactory.CreateDbContextAsync();
-        var existing = await db.MoodTags.FirstOrDefaultAsync(t => t.Name == cleaned);
+        var existing = await db.MoodTags
+            .FirstOrDefaultAsync(t => t.Name == cleaned && (t.UserId == null || t.UserId == currentUserId));
+
         if (existing is null)
         {
             var tagColors = new[] { "#d8ebe4", "#dbe6f2", "#e8dff0", "#dcebd7", "#f2dde2", "#e8e6d9" };
             existing = new MoodTag
             {
+                UserId = currentUserId,
                 Name = cleaned,
                 ColorHex = tagColors[allMoodTags.Count % tagColors.Length]
             };
@@ -561,6 +584,7 @@
 
         if (creatingNewSoundtrack)
         {
+            newSoundtrack.UserId = currentUserId;
             db.Soundtracks.Add(newSoundtrack);
             await db.SaveChangesAsync();
             newSession.SoundtrackId = newSoundtrack.Id;
@@ -572,6 +596,7 @@
 
         var localDateTime = sessionDateInput.Date.Add(DateTime.Now.TimeOfDay);
         newSession.SessionDate = DateTime.SpecifyKind(localDateTime, DateTimeKind.Local).ToUniversalTime();
+        newSession.UserId = currentUserId;
 
         if (selectedTagIds.Any())
         {
@@ -584,7 +609,9 @@
 
         if (alsoUpdateProjectProgress && newSession.AmountCompleted > 0)
         {
-            var proj = await db.CreativeProjects.FindAsync(newSession.CreativeProjectId);
+            var proj = await db.CreativeProjects
+                .FirstOrDefaultAsync(p => p.Id == newSession.CreativeProjectId && p.UserId == currentUserId);
+
             if (proj is not null)
             {
                 proj.CurrentProgress += newSession.AmountCompleted;
@@ -608,7 +635,9 @@
     private async Task DeleteSession(int id)
     {
         await using var db = await DbFactory.CreateDbContextAsync();
-        var item = await db.CreativeSessions.FindAsync(id);
+        var item = await db.CreativeSessions
+            .FirstOrDefaultAsync(s => s.Id == id && s.UserId == currentUserId);
+
         if (item is not null)
         {
             db.CreativeSessions.Remove(item);

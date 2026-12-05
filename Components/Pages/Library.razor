@@ -1,4 +1,5 @@
 @page "/library"
+@attribute [Authorize]
 @inject IDbContextFactory<AppDbContext> DbFactory
 @inject IJSRuntime JS
 
@@ -386,6 +387,10 @@
 }
 
 @code {
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+
+    private string? currentUserId;
     private List<CreativeProject> projects = new();
     private List<VisualAsset> stamps = new();
     private bool isLoading = true;
@@ -427,10 +432,20 @@
     private async Task LoadDataAsync()
     {
         isLoading = true;
+        var auth = await AuthStateTask;
+        currentUserId = auth.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         await using var db = await DbFactory.CreateDbContextAsync();
 
-        projects = await db.CreativeProjects.OrderByDescending(p => p.CreatedAt).ToListAsync();
-        stamps = await db.VisualAssets.Where(a => a.Category == AssetCategory.Stamp).OrderBy(a => a.Id).ToListAsync();
+        projects = await db.CreativeProjects
+            .Where(p => p.UserId == currentUserId)
+            .OrderByDescending(p => p.CreatedAt)
+            .ToListAsync();
+
+        stamps = await db.VisualAssets
+            .Where(a => a.Category == AssetCategory.Stamp && (a.UserId == null || a.UserId == currentUserId))
+            .OrderBy(a => a.Id)
+            .ToListAsync();
 
         isLoading = false;
     }
@@ -455,6 +470,7 @@
         editingProject = new CreativeProject
         {
             Id = project.Id,
+            UserId = project.UserId,
             Title = project.Title,
             AuthorOrPenName = project.AuthorOrPenName,
             ProjectType = project.ProjectType,
@@ -483,7 +499,9 @@
     private async Task SaveQuickProgress(int projectId)
     {
         await using var db = await DbFactory.CreateDbContextAsync();
-        var project = await db.CreativeProjects.FindAsync(projectId);
+        var project = await db.CreativeProjects
+            .FirstOrDefaultAsync(p => p.Id == projectId && p.UserId == currentUserId);
+
         if (project is not null)
         {
             project.CurrentProgress = Math.Max(0, quickProgressValue);
@@ -583,6 +601,7 @@
 
         var media = new MediaFile
         {
+            UserId = currentUserId,
             FileName = file.Name,
             ContentType = string.IsNullOrWhiteSpace(file.ContentType) ? "image/png" : file.ContentType,
             Data = ms.ToArray()
@@ -592,6 +611,7 @@
         var webPath = $"/media/{media.Id}";
         var asset = new VisualAsset
         {
+            UserId = currentUserId,
             Name = Path.GetFileNameWithoutExtension(file.Name),
             Category = AssetCategory.Stamp,
             FilePath = webPath,
@@ -617,6 +637,7 @@
 
             var media = new MediaFile
             {
+                UserId = currentUserId,
                 FileName = $"{Guid.NewGuid()}.png",
                 ContentType = "image/png",
                 Data = bytes
@@ -631,11 +652,14 @@
 
         if (editingProject.Id == 0)
         {
+            editingProject.UserId = currentUserId;
             db.CreativeProjects.Add(editingProject);
         }
         else
         {
-            var existing = await db.CreativeProjects.FindAsync(editingProject.Id);
+            var existing = await db.CreativeProjects
+                .FirstOrDefaultAsync(p => p.Id == editingProject.Id && p.UserId == currentUserId);
+
             if (existing is not null)
             {
                 if (existing.CoverImageUrl != editingProject.CoverImageUrl
@@ -668,7 +692,9 @@
     private async Task DeleteProject(int id)
     {
         await using var db = await DbFactory.CreateDbContextAsync();
-        var item = await db.CreativeProjects.FindAsync(id);
+        var item = await db.CreativeProjects
+            .FirstOrDefaultAsync(p => p.Id == id && p.UserId == currentUserId);
+
         if (item is not null)
         {
             if (item.CoverImageUrl?.StartsWith("/media/") == true

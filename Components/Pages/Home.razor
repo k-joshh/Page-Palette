@@ -1,4 +1,5 @@
 ﻿@page "/"
+@attribute [Authorize]
 @inject IDbContextFactory<AppDbContext> DbFactory
 
 <PageTitle>Dashboard — Page & Palette</PageTitle>
@@ -232,6 +233,9 @@
 </div>
 
 @code {
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+
     private List<CreativeProject> projects = new();
     private List<CreativeSession> sessions = new();
     private bool isLoading = true;
@@ -239,13 +243,18 @@
     protected override async Task OnInitializedAsync()
     {
         isLoading = true;
+        var auth = await AuthStateTask;
+        var userId = auth.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         await using var db = await DbFactory.CreateDbContextAsync();
 
         projects = await db.CreativeProjects
+            .Where(p => p.UserId == userId)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
 
         sessions = await db.CreativeSessions
+            .Where(s => s.UserId == userId)
             .Include(s => s.CreativeProject)
             .Include(s => s.Soundtrack)
             .Include(s => s.MoodTags)

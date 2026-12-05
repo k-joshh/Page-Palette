@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 using Page___Palette.Components;
 using Page___Palette.Data;
 using Page___Palette.Services;
@@ -73,18 +74,20 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
-app.MapGet("/media/{id:guid}", async (Guid id, IDbContextFactory<AppDbContext> dbFactory) =>
+app.MapGet("/media/{id:guid}", async (Guid id, ClaimsPrincipal user, IDbContextFactory<AppDbContext> dbFactory) =>
 {
+    var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
     await using var db = await dbFactory.CreateDbContextAsync();
+
     var file = await db.MediaFiles
         .AsNoTracking()
-        .FirstOrDefaultAsync(m => m.Id == id);
+        .FirstOrDefaultAsync(m => m.Id == id && (m.UserId == null || m.UserId == userId));
 
     if (file is null)
         return Results.NotFound();
 
     return Results.File(file.Data, file.ContentType);
-});
+}).RequireAuthorization();
 
 app.UseAuthentication();
 app.UseAuthorization();
