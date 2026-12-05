@@ -6,6 +6,9 @@ public class MediaFile
 {
     public Guid Id { get; set; } = Guid.NewGuid();
 
+    public string? UserId { get; set; }
+    public ApplicationUser? User { get; set; }
+
     [Required, MaxLength(150)]
     public string FileName { get; set; } = string.Empty;
 

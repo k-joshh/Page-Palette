@@ -5,6 +5,9 @@ namespace Page___Palette.Models;
 public class CreativeSession
 {
     public int Id { get; set; }
+    
+    public string? UserId { get; set; }
+    public ApplicationUser? User { get; set; }
 
     public int CreativeProjectId { get; set; }
     public CreativeProject CreativeProject { get; set; } = null!;

@@ -7,6 +7,9 @@ public class Soundtrack
 {
     public int Id { get; set; }
 
+    public string? UserId { get; set; }
+    public ApplicationUser? User { get; set; }
+
     [Required, MaxLength(200)]
     public string Title { get; set; } = string.Empty;
 

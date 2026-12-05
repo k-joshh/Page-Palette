@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Page___Palette.Models;
 
 namespace Page___Palette.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext : IdentityDbContext<ApplicationUser>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
@@ -16,12 +17,10 @@ public class AppDbContext : DbContext
     public DbSet<MoodTag> MoodTags => Set<MoodTag>();
     public DbSet<MediaFile> MediaFiles => Set<MediaFile>();
 
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // store enums as readable text in Supabase
         modelBuilder.Entity<CreativeProject>()
             .Property(p => p.ProjectType)
             .HasConversion<string>();
@@ -38,7 +37,6 @@ public class AppDbContext : DbContext
             .Property(s => s.Platform)
             .HasConversion<string>();
 
-        // configure stamp & frame relationships
         modelBuilder.Entity<CreativeProject>()
             .HasOne(p => p.Stamp)
             .WithMany()
@@ -51,16 +49,15 @@ public class AppDbContext : DbContext
             .HasForeignKey(p => p.FrameId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        // if a soundtrack is deleted, keep the session history
         modelBuilder.Entity<CreativeSession>()
             .HasOne(s => s.Soundtrack)
             .WithMany(st => st.Sessions)
             .HasForeignKey(s => s.SoundtrackId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        // prevent duplicate mood tag names
+        // Allow different users to create custom tags with the same name
         modelBuilder.Entity<MoodTag>()
-            .HasIndex(m => m.Name)
+            .HasIndex(m => new { m.UserId, m.Name })
             .IsUnique();
     }
 }

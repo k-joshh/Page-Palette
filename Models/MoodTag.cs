@@ -6,6 +6,9 @@ public class MoodTag
 {
     public int Id { get; set; }
 
+    public string? UserId { get; set; }
+    public ApplicationUser? User { get; set; }
+
     [Required, MaxLength(50)]
     public string Name { get; set; } = string.Empty; // e.g., "rainy-day", "cozy"
 
