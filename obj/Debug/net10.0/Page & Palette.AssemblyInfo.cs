@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Page_&_Palette")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e145490f810d2eb9b0d354ee7debc9fe19a31891")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ecf53bfe25be020c586698b897405bb45726516f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Page_&_Palette")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Page_&_Palette")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

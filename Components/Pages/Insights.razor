@@ -181,7 +181,7 @@
     private List<SoundtrackInsightDto> topSoundtracks = new();
     private List<HabitDayDto> habitDays = new();
 
-    private string UnitLabel => selectedType == "EBook" ? "Pages" : "Words";
+    private string UnitLabel => selectedType == "EBook" ? "Chapters" : "Words";
 
     protected override async Task OnInitializedAsync() => await LoadInsightsAsync();
 

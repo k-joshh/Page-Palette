@@ -52,16 +52,19 @@
                     <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c6e66] mb-2">Paper Style</label>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" @onclick='() => paperTheme = "thermal"'
-                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "thermal" ? "bg-[#24322c] text-white border-[#24322c]" : "bg-white text-[#5c6e66] border-[#c7d3c4]")">
-                            Thermal White
+                                class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs transition cursor-pointer @(paperTheme == "thermal" ? "bg-white border-2 border-[#4a7c6f] ring-2 ring-[#4a7c6f]/20 text-[#24322c] font-semibold shadow-xs" : "bg-white/60 border border-[#c7d3c4] text-[#5c6e66] hover:bg-white")">
+                            <span class="w-3 h-3 rounded-full bg-white border border-[#cbd5ce] shrink-0"></span>
+                            <span class="truncate">White</span>
                         </button>
                         <button type="button" @onclick='() => paperTheme = "sage"'
-                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "sage" ? "bg-[#24322c] text-white border-[#24322c]" : "bg-[#f0f5ef] text-[#5c6e66] border-[#c7d3c4]")">
-                            Misty Sage
+                                class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs transition cursor-pointer @(paperTheme == "sage" ? "bg-white border-2 border-[#4a7c6f] ring-2 ring-[#4a7c6f]/20 text-[#24322c] font-semibold shadow-xs" : "bg-white/60 border border-[#c7d3c4] text-[#5c6e66] hover:bg-white")">
+                            <span class="w-3 h-3 rounded-full bg-[#e4ede2] border border-[#b8c8b6] shrink-0"></span>
+                            <span class="truncate">Misty Sage</span>
                         </button>
                         <button type="button" @onclick='() => paperTheme = "midnight"'
-                                class="py-2 px-2 rounded-xl border text-xs font-medium cursor-pointer @(paperTheme == "midnight" ? "bg-[#24322c] text-white border-[#24322c]" : "bg-[#1e2623] text-[#e2eae6] border-[#384640]")">
-                            Midnight Pine
+                                class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs transition cursor-pointer @(paperTheme == "midnight" ? "bg-white border-2 border-[#4a7c6f] ring-2 ring-[#4a7c6f]/20 text-[#24322c] font-semibold shadow-xs" : "bg-white/60 border border-[#c7d3c4] text-[#5c6e66] hover:bg-white")">
+                            <span class="w-3 h-3 rounded-full bg-[#1e2623] border border-[#384640] shrink-0"></span>
+                            <span class="truncate">Midnight</span>
                         </button>
                     </div>
                 </div>
@@ -184,7 +187,7 @@
                         <div class="space-y-1.5 text-xs pb-4" style="border-bottom: 1.5px dashed @dividerColor;">
                             <div class="flex justify-between">
                                 <span>PROGRESS</span>
-                                <span class="font-bold">@p.CurrentProgress / @p.TotalTarget @(p.ProjectType == ProjectType.EBook ? "PGS" : "WDS")</span>
+                                <span class="font-bold">@p.CurrentProgress / @p.TotalTarget @(p.ProjectType == ProjectType.EBook ? "CH" : "WDS")</span>
                             </div>
                             <div class="flex justify-between">
                                 <span>SESSIONS LOGGED</span>
@@ -196,7 +199,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <span>AVG PACE</span>
-                                <span class="font-bold">@avgPace @(p.ProjectType == ProjectType.EBook ? "PGS/HR" : "WDS/HR")</span>
+                                <span class="font-bold">@avgPace @(p.ProjectType == ProjectType.EBook ? "CH/HR" : "WDS/HR")</span>
                             </div>
                         </div>
 
