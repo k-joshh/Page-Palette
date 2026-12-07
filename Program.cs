@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using System.Security.Claims;
 using Page___Palette.Components;
 using Page___Palette.Data;
@@ -55,6 +57,18 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 
+// store login cookie keys in supabase postgres
+builder.Services.AddDataProtection()
+    .PersistKeysToDbContext<AppDbContext>();
+
+// trust render's HTTPS reverse proxy
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 builder.Services.AddHttpClient<SoundtrackMetadataService>();
 
 var app = builder.Build();
@@ -62,13 +76,14 @@ var app = builder.Build();
 // seed default stamps, frames, and mood tags
 await DbSeeder.SeedAsync(app.Services);
 
+app.UseForwardedHeaders();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
 
 app.UseAntiforgery();
 
